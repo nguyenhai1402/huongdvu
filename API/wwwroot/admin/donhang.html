@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý đơn hàng - Quản trị</title>
+    <link rel="stylesheet" href="../lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="admincss/qt-admin.css">
+</head>
+
+<body>
+    <div id="noiDungTrang">
+        <div class="qt-card">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4"><label class="form-label">Tìm theo mã đơn, tên, số điện thoại</label><input type="text" class="form-control" id="dhTim" placeholder="Nhập từ khóa..."></div>
+                <div class="col-md-2 col-6"><label class="form-label">Trạng thái</label>
+                    <select class="form-select" id="dhLocTT"><option value="">Tất cả</option><option>Chờ xác nhận</option><option>Đã xác nhận</option><option>Đang giao</option><option>Đã giao</option><option>Đã hủy</option></select></div>
+                <div class="col-md-3 col-6"><label class="form-label">Từ ngày</label><input type="date" class="form-control" id="dhTu"></div>
+                <div class="col-md-3 col-6"><label class="form-label">Đến ngày</label><input type="date" class="form-control" id="dhDen"></div>
+            </div>
+        </div>
+        <div class="qt-card">
+            <div class="table-responsive"><table class="table table-hover align-middle mb-2">
+                <thead><tr><th>Mã đơn</th><th class="d-none d-md-table-cell">Ngày đặt</th><th class="d-none d-sm-table-cell">Người nhận</th><th class="text-end">Tổng tiền</th><th class="d-none d-lg-table-cell">Thanh toán</th><th>Trạng thái</th><th class="text-end"></th></tr></thead>
+                <tbody id="dhBang"></tbody>
+            </table></div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><span class="text-secondary small" id="dhTong"></span><div id="dhTrang"></div></div>
+        </div>
+
+        <!-- Chi tiết đơn hàng và các thao tác (UCQLDH01 đến 05) -->
+        <div class="modal fade" id="modalDon" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="dhTieuDe">Chi tiết đơn hàng</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body" id="dhNoiDung"></div>
+            <div class="modal-footer flex-wrap" id="dhNut"></div>
+        </div></div></div>
+    </div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/dulieu-mau.js"></script>
+    <script src="adminjs/qt-data.js"></script>
+    <script src="adminjs/qt-common.js"></script>
+    <script src="adminjs/qt-donhang.js"></script>
+</body>
+
+</html>

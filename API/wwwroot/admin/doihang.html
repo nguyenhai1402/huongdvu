@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý đổi hàng - Quản trị</title>
+    <link rel="stylesheet" href="../lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="admincss/qt-admin.css">
+</head>
+
+<body>
+    <div id="noiDungTrang">
+        <ul class="nav nav-tabs mb-3" id="dtTab">
+            <li class="nav-item"><a class="nav-link active" href="#" data-tab="yc">Yêu cầu đổi hàng</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" data-tab="lh">Khách để lại thông tin <span class="tt tt-3 ms-1" id="dtDemLH"></span></a></li>
+        </ul>
+
+        <!-- Tab 1: danh sách yêu cầu đổi hàng (UCQLDOI01) -->
+        <div id="tabYC">
+            <div class="qt-card">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-4"><label class="form-label">Tìm theo mã yêu cầu, mã đơn, khách hàng</label><input type="text" class="form-control" id="ycTim" placeholder="Nhập từ khóa..."></div>
+                    <div class="col-md-2 col-6"><label class="form-label">Trạng thái</label>
+                        <select class="form-select" id="ycLocTT"><option value="">Tất cả</option><option>Chờ duyệt</option><option>Đã duyệt</option><option>Từ chối</option><option>Đã nhận hàng</option><option>Đã gửi hàng đổi</option></select></div>
+                    <div class="col-md-2 col-6"><label class="form-label">Từ ngày</label><input type="date" class="form-control" id="ycTu"></div>
+                    <div class="col-md-2 col-6"><label class="form-label">Đến ngày</label><input type="date" class="form-control" id="ycDen"></div>
+                    <div class="col-md-2 col-6"><button class="btn btn-primary w-100" id="ycTao"><i class="fa-solid fa-plus"></i> Tạo yêu cầu</button></div>
+                </div>
+            </div>
+            <div class="qt-card">
+                <div class="table-responsive"><table class="table table-hover align-middle mb-2">
+                    <thead><tr><th>Mã YC</th><th class="d-none d-md-table-cell">Ngày tạo</th><th>Mã đơn</th><th class="d-none d-sm-table-cell">Khách hàng</th><th>Trạng thái</th><th class="text-end"></th></tr></thead>
+                    <tbody id="ycBang"></tbody>
+                </table></div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><span class="text-secondary small" id="ycTong"></span><div id="ycTrang"></div></div>
+            </div>
+        </div>
+
+        <!-- Tab 2: thông tin khách đã để lại ở web khách hàng -->
+        <div id="tabLH" style="display:none">
+            <div class="qt-card">
+                <p class="text-secondary small">Đây là các thông tin khách gửi ở trang "Chính sách đổi hàng" của web khách hàng. Nhân viên liên hệ khách rồi tạo yêu cầu đổi hàng.</p>
+                <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Ngày gửi</th><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm và yêu cầu</th><th>Trạng thái</th><th class="text-end"></th></tr></thead>
+                    <tbody id="lhBang"></tbody>
+                </table></div>
+            </div>
+        </div>
+
+        <!-- Hộp tạo yêu cầu (UCQLDOI02) -->
+        <div class="modal fade" id="modalTao" tabindex="-1" data-bs-backdrop="static"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title">Tạo yêu cầu đổi hàng</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <div class="row g-2 align-items-end mb-3">
+                    <div class="col-8"><label class="form-label">Mã đơn hàng của khách *</label><input type="text" class="form-control" id="taoMa" placeholder="Ví dụ DH1700000001"></div>
+                    <div class="col-4"><button class="btn btn-outline-primary w-100" id="taoTim">Tìm đơn</button></div>
+                </div>
+                <div id="taoDon"></div>
+                <div class="qt-loi mt-2" id="taoLoi"></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" id="taoLuu" disabled>Lưu</button></div>
+        </div></div></div>
+
+        <!-- Chi tiết yêu cầu (UCQLDOI01, 03, 04) -->
+        <div class="modal fade" id="modalYC" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="ycTieuDe">Chi tiết yêu cầu</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body" id="ycNoiDung"></div>
+            <div class="modal-footer flex-wrap" id="ycNut"></div>
+        </div></div></div>
+    </div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/dulieu-mau.js"></script>
+    <script src="adminjs/qt-data.js"></script>
+    <script src="adminjs/qt-common.js"></script>
+    <script src="adminjs/qt-doihang.js"></script>
+</body>
+
+</html>

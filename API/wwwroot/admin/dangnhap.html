@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập quản trị</title>
+    <link rel="stylesheet" href="../lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="admincss/qt-admin.css">
+</head>
+
+<body>
+    <div class="qt-login">
+        <div class="hop">
+            <h1>Đăng nhập quản trị</h1>
+            <p class="text-center text-secondary">Duc Hai Styles</p>
+            <div class="mb-3">
+                <label class="form-label" for="dnEmail">Email</label>
+                <input type="text" class="form-control" id="dnEmail" autocomplete="username">
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="dnMatKhau">Mật khẩu</label>
+                <input type="password" class="form-control" id="dnMatKhau" autocomplete="current-password">
+            </div>
+            <div class="qt-loi mb-3" id="dnLoi"></div>
+            <button class="btn btn-primary w-100" id="dnNut">Đăng nhập</button>
+            <hr>
+            <p class="small text-secondary mb-1">Tài khoản mẫu (bấm để điền sẵn):</p>
+            <div class="small">
+                <a href="#" class="tk-mau d-block" data-email="admin@duchai.vn" data-mk="Admin@123">Quản trị viên: admin@duchai.vn / Admin@123</a>
+                <a href="#" class="tk-mau d-block" data-email="cskh@duchai.vn" data-mk="Cskh@123">Nhân viên CSKH: cskh@duchai.vn / Cskh@123</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/dulieu-mau.js"></script>
+    <script src="adminjs/qt-data.js"></script>
+    <script src="adminjs/qt-common.js"></script>
+    <script src="adminjs/qt-dangnhap.js"></script>
+    <script>
+        // Kiểm tra các tệp cần thiết đã tải được chưa (báo rõ nếu thiếu, thường do chưa tải lên GitHub hoặc sai thư mục)
+        var thieu = []
+        if (typeof $ === "undefined") thieu.push("js/jquery-3.6.0.min.js")
+        if (typeof PRODUCTS === "undefined") thieu.push("js/products.js")
+        if (typeof khoiTaoDuLieuAdmin === "undefined") thieu.push("admin/adminjs/qt-data.js")
+        if (typeof QT === "undefined") thieu.push("admin/adminjs/qt-common.js")
+        if (thieu.length > 0) {
+            document.getElementById("dnLoi").innerHTML = "Không tải được tệp: <strong>" + thieu.join(", ") + "</strong>. Hãy kiểm tra các tệp này đã được tải lên đúng thư mục chưa (nhớ phân biệt chữ hoa, chữ thường)."
+        } else {
+            $(".tk-mau").on("click", function (e) { e.preventDefault() })
+        }
+    </script>
+</body>
+
+</html>

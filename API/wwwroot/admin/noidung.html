@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý nội dung - Quản trị</title>
+    <link rel="stylesheet" href="../lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="admincss/qt-admin.css">
+</head>
+
+<body>
+    <div id="noiDungTrang">
+        <ul class="nav nav-tabs mb-3" id="ndTab">
+            <li class="nav-item"><a class="nav-link active" href="#" data-tab="bv">Bài viết blog</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" data-tab="tr">Banner và trang chính sách</a></li>
+        </ul>
+
+        <!-- Tab 1: bài viết (UCQLND01 đến 04) -->
+        <div id="tabBV">
+            <div class="qt-card"><div class="row g-2 align-items-end">
+                <div class="col-md-4"><label class="form-label">Tìm theo tiêu đề</label><input type="text" class="form-control" id="bvTim" placeholder="Nhập từ khóa..."></div>
+                <div class="col-md-2 col-6"><label class="form-label">Chuyên mục</label><select class="form-select" id="bvLocCM"><option value="">Tất cả</option><option>Xu hướng</option><option>Khuyến mãi</option></select></div>
+                <div class="col-md-3 col-6"><label class="form-label">Trạng thái</label><select class="form-select" id="bvLocTT"><option value="">Tất cả</option><option>Đang đăng</option><option>Nháp</option><option>Đã gỡ</option></select></div>
+                <div class="col-md-3"><button class="btn btn-primary w-100" id="bvThem"><i class="fa-solid fa-plus"></i> Thêm bài viết</button></div>
+            </div></div>
+            <div class="qt-card">
+                <div class="table-responsive"><table class="table table-hover align-middle mb-2">
+                    <thead><tr><th class="d-none d-md-table-cell">Mã</th><th>Tiêu đề</th><th class="d-none d-sm-table-cell">Chuyên mục</th><th class="d-none d-lg-table-cell">Ngày đăng</th><th>Trạng thái</th><th class="text-end"></th></tr></thead>
+                    <tbody id="bvBang"></tbody>
+                </table></div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><span class="text-secondary small" id="bvTong"></span><div id="bvTrang"></div></div>
+            </div>
+        </div>
+
+        <!-- Tab 2: banner và trang chính sách (UCQLND05) -->
+        <div id="tabTR" style="display:none">
+            <div class="qt-card"><div class="row g-2 align-items-end">
+                <div class="col-md-5 col-6"><label class="form-label">Loại</label><select class="form-select" id="trLocLoai"><option value="">Tất cả</option><option>Banner</option><option>Trang chính sách</option></select></div>
+                <div class="col-md-4 d-none d-md-block"></div>
+                <div class="col-md-3 col-6"><button class="btn btn-primary w-100" id="trThem"><i class="fa-solid fa-plus"></i> Thêm mới</button></div>
+            </div></div>
+            <div class="qt-card">
+                <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Tiêu đề</th><th class="d-none d-sm-table-cell">Loại</th><th class="d-none d-md-table-cell">Đường dẫn / ảnh</th><th>Trạng thái</th><th class="text-end"></th></tr></thead>
+                    <tbody id="trBang"></tbody>
+                </table></div>
+            </div>
+        </div>
+
+        <!-- Thêm / sửa bài viết -->
+        <div class="modal fade" id="modalBV" tabindex="-1" data-bs-backdrop="static"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="bvTieuDe">Thêm bài viết</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body"><div class="row g-3">
+                <div class="col-md-8"><label class="form-label">Tiêu đề *</label><input type="text" class="form-control" id="bvTen"></div>
+                <div class="col-md-4"><label class="form-label">Chuyên mục *</label><select class="form-select" id="bvCM"><option>Xu hướng</option><option>Khuyến mãi</option></select></div>
+                <div class="col-md-8"><label class="form-label">Ảnh đại diện (đường dẫn)</label><input type="text" class="form-control" id="bvAnh" placeholder="img/img_blog/blog-2.1.webp"></div>
+                <div class="col-md-4"><label class="form-label">Trạng thái</label><select class="form-select" id="bvTT"><option>Nháp</option><option>Đang đăng</option><option>Đã gỡ</option></select></div>
+                <div class="col-12"><label class="form-label">Đoạn mở đầu (để trống sẽ lấy từ nội dung)</label><textarea class="form-control" id="bvMoDau" rows="2"></textarea></div>
+                <div class="col-12"><label class="form-label">Nội dung *</label><textarea class="form-control" id="bvND" rows="9"></textarea>
+                    <div class="form-text">Nhập văn bản thường (cách đoạn bằng dòng trống) hoặc HTML. Văn bản thường sẽ tự được bọc thành các đoạn văn.</div></div>
+            </div><div class="qt-loi mt-2" id="bvLoi"></div></div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" id="bvLuu">Lưu</button></div>
+        </div></div></div>
+
+        <!-- Xem bài viết -->
+        <div class="modal fade" id="modalBVXem" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="bvXemTieuDe"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body" id="bvXemND"></div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button></div>
+        </div></div></div>
+
+        <!-- Thêm / sửa banner, trang chính sách -->
+        <div class="modal fade" id="modalTR" tabindex="-1" data-bs-backdrop="static"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="trTieuDe">Thêm mới</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body"><div class="row g-3">
+                <div class="col-md-4"><label class="form-label">Loại *</label><select class="form-select" id="trLoai"><option>Banner</option><option>Trang chính sách</option></select></div>
+                <div class="col-md-8"><label class="form-label">Tiêu đề *</label><input type="text" class="form-control" id="trTen"></div>
+                <div class="col-md-6" id="trKhungAnh"><label class="form-label">Ảnh banner (đường dẫn) *</label><input type="text" class="form-control" id="trAnh" placeholder="img/img_main/banner-main1.webp"></div>
+                <div class="col-md-6"><label class="form-label" id="trNhanDD">Liên kết khi bấm vào banner</label><input type="text" class="form-control" id="trDD"><div class="form-text" id="trGhiChuDD"></div></div>
+                <div class="col-12" id="trKhungND"><label class="form-label">Nội dung trang *</label><textarea class="form-control" id="trND" rows="8"></textarea>
+                    <div class="form-text">Đoạn cách nhau bằng dòng trống. Dòng bắt đầu bằng "- " sẽ thành gạch đầu dòng.</div></div>
+                <div class="col-md-4"><label class="form-label">Trạng thái</label><select class="form-select" id="trTT"><option>Hiển thị</option><option>Ẩn</option></select></div>
+            </div><div class="qt-loi mt-2" id="trLoi"></div></div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" id="trLuu">Lưu</button></div>
+        </div></div></div>
+    </div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/baiviet.js"></script>
+    <script src="../js/dulieu-mau.js"></script>
+    <script src="adminjs/qt-data.js"></script>
+    <script src="adminjs/qt-common.js"></script>
+    <script src="adminjs/qt-noidung.js"></script>
+</body>
+
+</html>

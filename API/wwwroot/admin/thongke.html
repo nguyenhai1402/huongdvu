@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống kê và báo cáo - Quản trị</title>
+    <link rel="stylesheet" href="../lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="admincss/qt-admin.css">
+</head>
+
+<body>
+    <div id="noiDungTrang">
+        <ul class="nav nav-tabs mb-3" id="tkTab">
+            <li class="nav-item"><a class="nav-link active" href="#" data-tab="dt">Doanh thu</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" data-tab="dh">Đơn hàng</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" data-tab="sp">Sản phẩm bán chạy</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" data-tab="tk">Tồn kho</a></li>
+        </ul>
+
+        <!-- Bộ lọc thời gian dùng cho 3 báo cáo đầu -->
+        <div class="qt-card" id="tkLocThoiGian">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-3 col-6"><label class="form-label">Từ ngày</label><input type="date" class="form-control" id="tkTu"></div>
+                <div class="col-md-3 col-6"><label class="form-label">Đến ngày</label><input type="date" class="form-control" id="tkDen"></div>
+                <div class="col-md-3 col-6" id="khungNhom"><label class="form-label">Nhóm theo</label><select class="form-select" id="tkNhom"><option value="ngay">Ngày</option><option value="thang">Tháng</option><option value="nam">Năm</option></select></div>
+                <div class="col-md-3 col-6"><button class="btn btn-primary w-100" id="tkXem"><i class="fa-solid fa-chart-column"></i> Xem báo cáo</button></div>
+            </div>
+            <div class="qt-loi mt-2" id="tkLoi"></div>
+        </div>
+
+        <div class="qt-card" id="khuDoanhThu"></div>
+        <div class="qt-card" id="khuDonHang" style="display:none"></div>
+        <div class="qt-card" id="khuSanPham" style="display:none">
+            <div class="row g-2 mb-3">
+                <div class="col-md-4 col-6"><label class="form-label">Danh mục</label><select class="form-select" id="spDM"></select></div>
+                <div class="col-md-3 col-6"><label class="form-label">Xếp theo</label><select class="form-select" id="spKieu"><option value="sp">Sản phẩm</option><option value="bt">Biến thể (màu, size)</option></select></div>
+                <div class="col-md-3 col-6"><label class="form-label">Hiện</label><select class="form-select" id="spTop"><option value="5">5 mục đầu</option><option value="10" selected>10 mục đầu</option><option value="20">20 mục đầu</option></select></div>
+            </div>
+            <div id="spKetQua"></div>
+        </div>
+        <div class="qt-card" id="khuTonKho" style="display:none">
+            <div class="row g-2 mb-3">
+                <div class="col-md-4 col-6"><label class="form-label">Danh mục</label><select class="form-select" id="tonDM"></select></div>
+                <div class="col-md-4 col-6"><label class="form-label">Kho</label><select class="form-select" id="tonKho"></select></div>
+                <div class="col-md-2 col-6"><label class="form-label">Mức cảnh báo (tồn ≤)</label><input type="number" min="0" class="form-control" id="tonMuc" value="5"></div>
+                <div class="col-md-2 col-6"><label class="form-label">Hiện</label><select class="form-select" id="tonLoc"><option value="">Tất cả</option><option value="canh">Chỉ cảnh báo</option></select></div>
+            </div>
+            <div id="tonKetQua"></div>
+        </div>
+    </div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/stores.js"></script>
+    <script src="../js/dulieu-mau.js"></script>
+    <script src="adminjs/qt-data.js"></script>
+    <script src="adminjs/qt-common.js"></script>
+    <script src="adminjs/qt-thongke.js"></script>
+</body>
+
+</html>

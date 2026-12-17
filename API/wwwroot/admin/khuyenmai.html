@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý khuyến mãi - Quản trị</title>
+    <link rel="stylesheet" href="../lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="admincss/qt-admin.css">
+</head>
+
+<body>
+    <div id="noiDungTrang">
+        <div class="qt-card">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-5"><label class="form-label">Tìm theo mã giảm giá</label><input type="text" class="form-control" id="kmTim" placeholder="Nhập từ khóa..."></div>
+                <div class="col-md-4 col-6"><label class="form-label">Trạng thái</label>
+                    <select class="form-select" id="kmLocTT"><option value="">Tất cả</option><option>Đang hoạt động</option><option>Chờ hiệu lực</option><option>Đã kết thúc</option></select></div>
+                <div class="col-md-3 col-6"><button class="btn btn-primary w-100" id="kmThem"><i class="fa-solid fa-plus"></i> Thêm mã giảm giá</button></div>
+            </div>
+        </div>
+        <div class="qt-card">
+            <div class="table-responsive"><table class="table table-hover align-middle mb-2">
+                <thead><tr><th>Mã</th><th class="d-none d-sm-table-cell">Giảm</th><th class="d-none d-md-table-cell text-end">Đơn tối thiểu</th><th class="d-none d-lg-table-cell">Thời gian</th><th class="text-end d-none d-sm-table-cell">Đã dùng</th><th>Trạng thái</th><th class="text-end"></th></tr></thead>
+                <tbody id="kmBang"></tbody>
+            </table></div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><span class="text-secondary small" id="kmTong"></span><div id="kmTrang"></div></div>
+        </div>
+
+        <!-- Thêm / sửa mã giảm giá (UCQLKM02, UCQLKM03) -->
+        <div class="modal fade" id="modalKM" tabindex="-1" data-bs-backdrop="static"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="kmTieuDe">Thêm mã giảm giá</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <div class="mb-3"><label class="form-label">Mã giảm giá *</label><input type="text" class="form-control text-uppercase" id="kmMa" placeholder="Ví dụ: GIAM10"></div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6"><label class="form-label">Loại giảm *</label><select class="form-select" id="kmLoai"><option value="phantram">Phần trăm (%)</option><option value="sotien">Số tiền (đ)</option></select></div>
+                    <div class="col-6"><label class="form-label">Giá trị giảm *</label><input type="number" min="1" class="form-control" id="kmGiaTri"></div>
+                </div>
+                <div class="mb-3"><label class="form-label">Đơn hàng tối thiểu (đ)</label><input type="number" min="0" class="form-control" id="kmToiThieu" value="0"></div>
+                <div class="row g-2 mb-1">
+                    <div class="col-6"><label class="form-label">Ngày bắt đầu *</label><input type="date" class="form-control" id="kmBatDau"></div>
+                    <div class="col-6"><label class="form-label">Ngày kết thúc *</label><input type="date" class="form-control" id="kmKetThuc"></div>
+                </div>
+                <div class="form-text" id="kmGhiChu"></div>
+                <div class="qt-loi mt-2" id="kmLoi"></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" id="kmLuu">Lưu</button></div>
+        </div></div></div>
+
+        <!-- Chi tiết mã (UCQLKM01) -->
+        <div class="modal fade" id="modalKMXem" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title">Chi tiết mã giảm giá</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body" id="kmChiTiet"></div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button></div>
+        </div></div></div>
+    </div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/dulieu-mau.js"></script>
+    <script src="adminjs/qt-data.js"></script>
+    <script src="adminjs/qt-common.js"></script>
+    <script src="adminjs/qt-khuyenmai.js"></script>
+</body>
+
+</html>

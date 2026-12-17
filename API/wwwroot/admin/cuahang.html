@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý cửa hàng - Quản trị</title>
+    <link rel="stylesheet" href="../lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="admincss/qt-admin.css">
+</head>
+
+<body>
+    <div id="noiDungTrang">
+        <div class="qt-card">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-2 col-6"><label class="form-label">Thương hiệu</label><select class="form-select" id="chLocHieu"><option value="">Tất cả</option><option>John Henry</option><option>Freelancer</option></select></div>
+                <div class="col-md-3 col-6"><label class="form-label">Tỉnh/thành</label><select class="form-select" id="chLocTinh"></select></div>
+                <div class="col-md-3 col-6"><label class="form-label">Quận/huyện</label><select class="form-select" id="chLocQuan"></select></div>
+                <div class="col-md-2 col-6"><label class="form-label">Trạng thái</label><select class="form-select" id="chLocTT"><option value="">Tất cả</option><option value="1">Hoạt động</option><option value="0">Ngừng hoạt động</option></select></div>
+                <div class="col-md-2"><button class="btn btn-primary w-100" id="chThem"><i class="fa-solid fa-plus"></i> Thêm cửa hàng</button></div>
+            </div>
+        </div>
+        <div class="qt-card">
+            <div class="table-responsive"><table class="table table-hover align-middle mb-2">
+                <thead><tr><th class="d-none d-md-table-cell">Mã</th><th>Cửa hàng</th><th class="d-none d-lg-table-cell">Địa chỉ</th><th class="d-none d-sm-table-cell">Tỉnh/thành</th><th>Trạng thái</th><th class="text-end"></th></tr></thead>
+                <tbody id="chBang"></tbody>
+            </table></div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><span class="text-secondary small" id="chTong"></span><div id="chTrang"></div></div>
+        </div>
+
+        <!-- Thêm / sửa cửa hàng (UCQLCH02, UCQLCH03) -->
+        <div class="modal fade" id="modalCH" tabindex="-1" data-bs-backdrop="static"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="chTieuDe">Thêm cửa hàng</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body"><div class="row g-3">
+                <div class="col-md-8"><label class="form-label">Tên cửa hàng *</label><input type="text" class="form-control" id="chTen"></div>
+                <div class="col-md-4"><label class="form-label">Thương hiệu *</label><select class="form-select" id="chHieu"><option>John Henry</option><option>Freelancer</option></select></div>
+                <div class="col-12"><label class="form-label">Địa chỉ *</label><input type="text" class="form-control" id="chDiaChi"></div>
+                <div class="col-md-4"><label class="form-label">Tỉnh/thành *</label><input type="text" class="form-control" id="chTinh" list="dsTinh"></div>
+                <div class="col-md-4"><label class="form-label">Quận/huyện *</label><input type="text" class="form-control" id="chQuan" list="dsQuan"></div>
+                <div class="col-md-4"><label class="form-label">Số điện thoại *</label><input type="text" class="form-control" id="chSdt"></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="chHoatDong" checked><label class="form-check-label" for="chHoatDong">Đang hoạt động (hiển thị cho khách tra cứu)</label></div></div>
+            </div>
+            <datalist id="dsTinh"></datalist><datalist id="dsQuan"></datalist>
+            <div class="qt-loi mt-2" id="chLoi"></div></div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" id="chLuu">Lưu</button></div>
+        </div></div></div>
+
+        <!-- Chi tiết cửa hàng (UCQLCH01) -->
+        <div class="modal fade" id="modalCHXem" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="chXemTieuDe">Chi tiết cửa hàng</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body" id="chChiTiet"></div>
+            <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button></div>
+        </div></div></div>
+    </div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/stores.js"></script>
+    <script src="../js/dulieu-mau.js"></script>
+    <script src="adminjs/qt-data.js"></script>
+    <script src="adminjs/qt-common.js"></script>
+    <script src="adminjs/qt-cuahang.js"></script>
+</body>
+
+</html>

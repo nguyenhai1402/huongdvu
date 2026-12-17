@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý khách hàng - Quản trị</title>
+    <link rel="stylesheet" href="../lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="admincss/qt-admin.css">
+</head>
+
+<body>
+    <div id="noiDungTrang">
+        <div class="qt-card">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-5"><label class="form-label">Tìm theo họ tên, số điện thoại, email</label><input type="text" class="form-control" id="khTim" placeholder="Nhập từ khóa..."></div>
+                <div class="col-md-3 col-6"><label class="form-label">Trạng thái tài khoản</label>
+                    <select class="form-select" id="khLocTT"><option value="">Tất cả</option><option value="active">Đang hoạt động</option><option value="locked">Đã bị khóa</option></select></div>
+                <div class="col-md-4 col-6"><label class="form-label">Hạng thành viên</label>
+                    <select class="form-select" id="khLocHang"><option value="">Tất cả</option><option>BRONZE</option><option>SILVER</option><option>GOLD</option><option>PLATINUM</option><option value="none">Chưa có thẻ</option></select></div>
+            </div>
+        </div>
+        <div class="qt-card">
+            <div class="table-responsive"><table class="table table-hover align-middle mb-2">
+                <thead><tr><th class="d-none d-md-table-cell">Mã KH</th><th>Họ tên</th><th class="d-none d-lg-table-cell">Số điện thoại</th><th class="d-none d-md-table-cell">Email</th><th class="d-none d-lg-table-cell">Ngày đăng ký</th><th>Tài khoản</th><th>Hạng</th><th class="text-end"></th></tr></thead>
+                <tbody id="khBang"></tbody>
+            </table></div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><span class="text-secondary small" id="khTong"></span><div id="khTrang"></div></div>
+        </div>
+
+        <!-- Chi tiết khách hàng (UCQLKH01 đến 03) -->
+        <div class="modal fade" id="modalKH" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="khTieuDe">Chi tiết khách hàng</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body" id="khNoiDung"></div>
+            <div class="modal-footer flex-wrap" id="khNut"></div>
+        </div></div></div>
+    </div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/dulieu-mau.js"></script>
+    <script src="adminjs/qt-data.js"></script>
+    <script src="adminjs/qt-common.js"></script>
+    <script src="adminjs/qt-khachhang.js"></script>
+</body>
+
+</html>
