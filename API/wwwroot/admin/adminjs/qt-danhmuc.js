@@ -3,6 +3,16 @@
 $(function () {
     if (!QT.batDau({ trang: "danhmuc", tieuDe: "Quản lý danh mục", vaiTro: ["admin"] })) return
 
+    const goi = function (method, url, data) {
+        return $.ajax({
+            method: method, url: "/api/danh-muc" + url, contentType: "application/json",
+            data: data && JSON.stringify(data),
+            headers: { Authorization: "Bearer " + sessionStorage.getItem("adminToken") }
+        }).fail(function (x) { QT.thongBao((x.responseJSON && x.responseJSON.message) || "Có lỗi xảy ra.", "loi") })
+    }
+    function tai() {
+        return goi("GET", "").done(function (ds) { QT.set("categories", ds); veCay(); veChiTiet() })
+    }
     const TEN_CAP = { 1: "Thương hiệu", 2: "Nhóm", 3: "Loại" }
     const modalDM = new bootstrap.Modal("#modalDM")
     let dangChon = ""          // mã danh mục đang xem chi tiết
@@ -12,11 +22,9 @@ $(function () {
     function layDS() { return QT.danhMuc() }
     // Số sản phẩm thuộc danh mục (tính cả danh mục con)
     function demSP(id) {
-        const cacLoai = QT.idCon(id)
-        return QT.get("products", []).filter(function (sp) { return cacLoai.indexOf(sp.loaiId) !== -1 }).length
+        const tap = QT.idCon(id)
+        return layDS().filter(function (d) { return tap.indexOf(d.id) !== -1 }).reduce(function (t, d) { return t + (d.soSanPham || 0) }, 0)
     }
-
-    // ---------- 1. Vẽ cây (UCQLDM01) ----------
     function veNhanh(cha) {
         const con = layDS().filter(function (d) { return d.cha === cha })
         if (con.length === 0) return ""
@@ -109,29 +117,15 @@ $(function () {
         else if (chaDM && chaDM.cap >= 3) loi = "Danh mục cha đã ở cấp 3, không thể thêm danh mục con (tối đa ba cấp)."
         if (loi) { $("#dmLoi").text(loi); return }
 
-        if (idDangSua === "") {
-            const so = ds.reduce(function (m, d) { return Math.max(m, parseInt(d.id.replace(/\D/g, "")) || 0) }, 0) + 1
-            const moi = { id: "DM" + String(so).padStart(3, "0"), ten: ten, cha: cha, cap: chaDM ? chaDM.cap + 1 : 1, duongDan: (chaDM ? chaDM.duongDan + "/" : "") + taoDuongDan(ten) }
-            ds.push(moi)
-            dangChon = moi.id
-            if (chaDM) dongMo[chaDM.id] = true
-            QT.thongBao("Thêm danh mục thành công")
-        } else {
-            const dm = ds.find(function (d) { return d.id === idDangSua })
-            const cu = dm.duongDan
-            dm.ten = ten
-            dm.duongDan = (chaDM ? chaDM.duongDan + "/" : "") + taoDuongDan(ten)
-            // cập nhật đường dẫn của các danh mục con
-            ds.forEach(function (d) { if (d.id !== dm.id && d.duongDan.indexOf(cu + "/") === 0) d.duongDan = dm.duongDan + d.duongDan.slice(cu.length) })
-            QT.thongBao("Cập nhật danh mục thành công")
-        }
-        QT.set("categories", ds)
-        modalDM.hide()
-        veCay()
-        veChiTiet()
+        const yc = idDangSua === "" ? goi("POST", "", { ten: ten, cha: cha }) : goi("PUT", "/" + idDangSua, { ten: ten })
+        yc.done(function (r) {
+            if (idDangSua === "") { dangChon = r.id; if (cha) dongMo[cha] = true }
+            QT.thongBao(idDangSua === "" ? "Thêm danh mục thành công" : "Cập nhật danh mục thành công")
+            modalDM.hide()
+            tai()
+        })
     })
 
-    // ---------- 3. Xóa (UCQLDM04) ----------
     function xoaDM(id) {
         const ds = layDS()
         const dm = ds.find(function (d) { return d.id === id })
@@ -145,13 +139,14 @@ $(function () {
             return
         }
         QT.xacNhan("Xóa danh mục <strong>" + QT.html(dm.ten) + "</strong>?", function () {
-            QT.set("categories", ds.filter(function (d) { return d.id !== id }))
-            dangChon = ""
-            QT.thongBao("Xóa danh mục thành công")
-            veCay()
-            veChiTiet()
+            goi("DELETE", "/" + id).done(function () {
+                dangChon = ""
+                QT.thongBao("Xóa danh mục thành công")
+                tai()
+            })
         }, "Xóa danh mục")
     }
 
     veCay()
+    tai()
 })
