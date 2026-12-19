@@ -24,6 +24,8 @@ builder.Services.AddScoped<IHoSoRepository, HoSoRepository>();
 builder.Services.AddScoped<IHoSoBusiness, HoSoBusiness>();
 builder.Services.AddScoped<IDanhMucRepository, DanhMucRepository>();
 builder.Services.AddScoped<IDanhMucBusiness, DanhMucBusiness>();
+builder.Services.AddScoped<ISanPhamRepository, SanPhamRepository>();
+builder.Services.AddScoped<ISanPhamBusiness, SanPhamBusiness>();
 
 var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("Thiếu Jwt:Key");
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o =>

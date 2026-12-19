@@ -7,6 +7,7 @@ namespace DAL;
 public interface IDbHelper
 {
     Task<List<T>> QueryAsync<T>(string procedure, Func<SqlDataReader, T> map, params SqlParameter[] parameters);
+    Task<T> ReadAsync<T>(string procedure, Func<SqlDataReader, Task<T>> read, params SqlParameter[] parameters);
     Task<int> ExecuteAsync(string procedure, params SqlParameter[] parameters);
 }
 
@@ -27,6 +28,16 @@ public class DbHelper : IDbHelper
         var list = new List<T>();
         while (await reader.ReadAsync()) list.Add(map(reader));
         return list;
+    }
+
+    // Đọc nhiều bảng kết quả (NextResultAsync)
+    public async Task<T> ReadAsync<T>(string procedure, Func<SqlDataReader, Task<T>> read, params SqlParameter[] parameters)
+    {
+        await using var connection = new SqlConnection(_connectionString);
+        await using var command = Create(connection, procedure, parameters);
+        await connection.OpenAsync();
+        await using var reader = await command.ExecuteReaderAsync();
+        return await read(reader);
     }
 
     // Lệnh ghi nhiều bảng: đặt BEGIN TRAN ... COMMIT trong stored procedure

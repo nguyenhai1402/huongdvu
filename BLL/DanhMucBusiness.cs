@@ -54,7 +54,7 @@ public class DanhMucBusiness : IDanhMucBusiness
         };
 
     // "Áo Sơ Mi" -> "ao-so-mi"
-    private static string TaoSlug(string ten)
+    public static string TaoSlug(string ten)
     {
         var s = ten.Trim().ToLowerInvariant().Replace('đ', 'd').Normalize(NormalizationForm.FormD);
         var sb = new StringBuilder();

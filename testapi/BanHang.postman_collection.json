@@ -2377,6 +2377,1510 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Phan 3b - San pham",
+      "item": [
+        {
+          "name": "01 Dang nhap admin (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@duchai.vn\",\n  \"matKhau\": \"Admin@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/tai-khoan/dang-nhap",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tai-khoan",
+                "dang-nhap"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Dang nhap khach (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"hai@gmail.com\",\n  \"matKhau\": \"654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/tai-khoan/dang-nhap",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tai-khoan",
+                "dang-nhap"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Dang nhap nguoi ban (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cskh@duchai.vn\",\n  \"matKhau\": \"Cskh@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/tai-khoan/dang-nhap",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tai-khoan",
+                "dang-nhap"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Tao danh muc cap 1 (chuan bi) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Test3 Thuong Hieu\",\n  \"cha\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/danh-muc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "danh-muc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Tao danh muc cap 2 (chuan bi, cha = ma o buoc 04) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Test3 Nhom\",\n  \"cha\": \"DM002\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/danh-muc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "danh-muc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Tao danh muc cap 3 (chuan bi, cha = ma o buoc 05) -> ma nay la DAN_MA_LOAI (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Test3b Loai\",\n  \"cha\": \"DM003\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/danh-muc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "danh-muc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Them san pham dung (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Ao so mi test 3b\",\n  \"sku\": \"TEST3B-01\",\n  \"loaiId\": \"DM005\",\n  \"gia\": 350000,\n  \"nhan\": \"NEW\",\n  \"khongKM\": false,\n  \"moTa\": \"San pham test\",\n  \"bienThe\": [\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"M\",\n      \"sku\": \"T3B1-M\",\n      \"maVach\": \"8930000000011\",\n      \"gia\": 350000,\n      \"tonKho\": 10\n    },\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"L\",\n      \"sku\": \"T3B1-L\",\n      \"maVach\": \"8930000000012\",\n      \"gia\": 350000,\n      \"tonKho\": 5\n    }\n  ],\n  \"hinhAnh\": [\n    {\n      \"mau\": \"Trang\",\n      \"url\": \"img/upload/test.jpg\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Them trung SKU (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Ao so mi test 3b\",\n  \"sku\": \"TEST3B-01\",\n  \"loaiId\": \"DM005\",\n  \"gia\": 350000,\n  \"nhan\": \"NEW\",\n  \"khongKM\": false,\n  \"moTa\": \"San pham test\",\n  \"bienThe\": [\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"M\",\n      \"sku\": \"T3B1-M\",\n      \"maVach\": \"8930000000011\",\n      \"gia\": 350000,\n      \"tonKho\": 10\n    },\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"L\",\n      \"sku\": \"T3B1-L\",\n      \"maVach\": \"8930000000012\",\n      \"gia\": 350000,\n      \"tonKho\": 5\n    }\n  ],\n  \"hinhAnh\": [\n    {\n      \"mau\": \"Trang\",\n      \"url\": \"img/upload/test.jpg\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Them khong co bien the (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Ao so mi test 3b\",\n  \"sku\": \"TEST3B-03\",\n  \"loaiId\": \"DM005\",\n  \"gia\": 350000,\n  \"nhan\": \"NEW\",\n  \"khongKM\": false,\n  \"moTa\": \"San pham test\",\n  \"bienThe\": [],\n  \"hinhAnh\": [\n    {\n      \"mau\": \"Trang\",\n      \"url\": \"img/upload/test.jpg\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 Them gia am (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Ao so mi test 3b\",\n  \"sku\": \"TEST3B-04\",\n  \"loaiId\": \"DM005\",\n  \"gia\": -5,\n  \"nhan\": \"NEW\",\n  \"khongKM\": false,\n  \"moTa\": \"San pham test\",\n  \"bienThe\": [\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"M\",\n      \"sku\": \"T3B4-M\",\n      \"maVach\": \"8930000000041\",\n      \"gia\": 350000,\n      \"tonKho\": 10\n    },\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"L\",\n      \"sku\": \"T3B4-L\",\n      \"maVach\": \"8930000000042\",\n      \"gia\": 350000,\n      \"tonKho\": 5\n    }\n  ],\n  \"hinhAnh\": [\n    {\n      \"mau\": \"Trang\",\n      \"url\": \"img/upload/test.jpg\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11 Them loai khong ton tai (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 400\", () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Ao so mi test 3b\",\n  \"sku\": \"TEST3B-05\",\n  \"loaiId\": \"DM999999\",\n  \"gia\": 350000,\n  \"nhan\": \"NEW\",\n  \"khongKM\": false,\n  \"moTa\": \"San pham test\",\n  \"bienThe\": [\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"M\",\n      \"sku\": \"T3B5-M\",\n      \"maVach\": \"8930000000051\",\n      \"gia\": 350000,\n      \"tonKho\": 10\n    },\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"L\",\n      \"sku\": \"T3B5-L\",\n      \"maVach\": \"8930000000052\",\n      \"gia\": 350000,\n      \"tonKho\": 5\n    }\n  ],\n  \"hinhAnh\": [\n    {\n      \"mau\": \"Trang\",\n      \"url\": \"img/upload/test.jpg\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12 Them khi chua dang nhap (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Ao so mi test 3b\",\n  \"sku\": \"TEST3B-01\",\n  \"loaiId\": \"DM005\",\n  \"gia\": 350000,\n  \"nhan\": \"NEW\",\n  \"khongKM\": false,\n  \"moTa\": \"San pham test\",\n  \"bienThe\": [\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"M\",\n      \"sku\": \"T3B1-M\",\n      \"maVach\": \"8930000000011\",\n      \"gia\": 350000,\n      \"tonKho\": 10\n    },\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"L\",\n      \"sku\": \"T3B1-L\",\n      \"maVach\": \"8930000000012\",\n      \"gia\": 350000,\n      \"tonKho\": 5\n    }\n  ],\n  \"hinhAnh\": [\n    {\n      \"mau\": \"Trang\",\n      \"url\": \"img/upload/test.jpg\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13 Them bang token khach (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Ao so mi test 3b\",\n  \"sku\": \"TEST3B-01\",\n  \"loaiId\": \"DM005\",\n  \"gia\": 350000,\n  \"nhan\": \"NEW\",\n  \"khongKM\": false,\n  \"moTa\": \"San pham test\",\n  \"bienThe\": [\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"M\",\n      \"sku\": \"T3B1-M\",\n      \"maVach\": \"8930000000011\",\n      \"gia\": 350000,\n      \"tonKho\": 10\n    },\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"L\",\n      \"sku\": \"T3B1-L\",\n      \"maVach\": \"8930000000012\",\n      \"gia\": 350000,\n      \"tonKho\": 5\n    }\n  ],\n  \"hinhAnh\": [\n    {\n      \"mau\": \"Trang\",\n      \"url\": \"img/upload/test.jpg\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "14 Them san pham khong co anh (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Ao so mi test 3b\",\n  \"sku\": \"TEST3B-02\",\n  \"loaiId\": \"DM005\",\n  \"gia\": 350000,\n  \"nhan\": \"NEW\",\n  \"khongKM\": false,\n  \"moTa\": \"San pham test\",\n  \"bienThe\": [\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"M\",\n      \"sku\": \"T3B2-M\",\n      \"maVach\": \"8930000000021\",\n      \"gia\": 350000,\n      \"tonKho\": 10\n    },\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"L\",\n      \"sku\": \"T3B2-L\",\n      \"maVach\": \"8930000000022\",\n      \"gia\": 350000,\n      \"tonKho\": 5\n    }\n  ],\n  \"hinhAnh\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15 Xem danh sach (admin) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?trang=1&soLuong=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "trang",
+                  "value": "1"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16 Loc theo tu khoa (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?tuKhoa=TEST3B-02",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "tuKhoa",
+                  "value": "TEST3B-02"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17 Loc theo trang thai An (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?trangThai=%E1%BA%A8n",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "trangThai",
+                  "value": "%E1%BA%A8n"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "18 Nguoi ban xem danh sach (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_1c82}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "19 Khach xem danh sach (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 403\", () => pm.response.to.have.status(403));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20 Sua san pham (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Ao so mi test 3b da sua\",\n  \"sku\": \"TEST3B-01\",\n  \"loaiId\": \"DM005\",\n  \"gia\": 360000,\n  \"nhan\": \"NEW\",\n  \"khongKM\": false,\n  \"moTa\": \"San pham test\",\n  \"bienThe\": [\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"M\",\n      \"sku\": \"T3B1-M\",\n      \"maVach\": \"8930000000011\",\n      \"gia\": 350000,\n      \"tonKho\": 10\n    },\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"L\",\n      \"sku\": \"T3B1-L\",\n      \"maVach\": \"8930000000012\",\n      \"gia\": 350000,\n      \"tonKho\": 5\n    }\n  ],\n  \"hinhAnh\": [\n    {\n      \"mau\": \"Trang\",\n      \"url\": \"img/upload/test.jpg\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/SP001",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "SP001"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "21 Sua ma khong ton tai (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ten\": \"Ao so mi test 3b\",\n  \"sku\": \"TEST3B-01\",\n  \"loaiId\": \"DM005\",\n  \"gia\": 350000,\n  \"nhan\": \"NEW\",\n  \"khongKM\": false,\n  \"moTa\": \"San pham test\",\n  \"bienThe\": [\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"M\",\n      \"sku\": \"T3B1-M\",\n      \"maVach\": \"8930000000011\",\n      \"gia\": 350000,\n      \"tonKho\": 10\n    },\n    {\n      \"mau\": \"Trang\",\n      \"size\": \"L\",\n      \"sku\": \"T3B1-L\",\n      \"maVach\": \"8930000000012\",\n      \"gia\": 350000,\n      \"tonKho\": 5\n    }\n  ],\n  \"hinhAnh\": [\n    {\n      \"mau\": \"Trang\",\n      \"url\": \"img/upload/test.jpg\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/SP999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "SP999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "22 Xuat ban (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/SP001/xuat-ban",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "SP001",
+                "xuat-ban"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "23 Xuat ban san pham khong co anh (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/SP002/xuat-ban",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "SP002",
+                "xuat-ban"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "24 An san pham (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/SP001/an",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "SP001",
+                "an"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "25 Tai anh PNG hoac JPG (chon file anh o tab Body) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Nitro 5/Pictures/Nro/OIP.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/anh",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "anh"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "26 Tai file .txt (chon file txt o tab Body) (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "",
+                    "/C:/Users/Nitro 5/Documents/thi pttktt.docx"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/anh",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "anh"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "27 Xoa san pham 2 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/SP002",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "SP002"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "28 Xoa san pham 1 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/SP001",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "SP001"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "29 Xoa lai san pham da xoa (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/SP001",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "SP001"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "30 Don dep: xoa danh muc cap 3 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/danh-muc/DM005",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "danh-muc",
+                "DM005"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "31 Don dep: xoa danh muc cap 2 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/danh-muc/DM003",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "danh-muc",
+                "DM003"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "32 Don dep: xoa danh muc cap 1 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/danh-muc/DM000",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "danh-muc",
+                "DM000"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [

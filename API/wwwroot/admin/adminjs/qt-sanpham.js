@@ -3,16 +3,28 @@
 $(function () {
     if (!QT.batDau({ trang: "sanpham", tieuDe: "Quản lý sản phẩm", vaiTro: ["admin"] })) return
 
+    const token = function () { return { Authorization: "Bearer " + sessionStorage.getItem("adminToken") } }
+    const goi = function (method, url, data) {
+        return $.ajax({
+            method: method, url: "/api/san-pham" + url, contentType: "application/json", headers: token(),
+            data: method === "GET" ? data : data && JSON.stringify(data)
+        }).fail(function (x) { QT.thongBao((x.responseJSON && x.responseJSON.message) || "Có lỗi xảy ra.", "loi") })
+    }
+    let trangDL = []          // sản phẩm của trang đang xem (lấy từ API)
     const moiTrang = 10
     let trang = 1
     let idDangSua = ""          // rỗng = đang thêm mới; có giá trị = đang sửa sản phẩm đó
     const modalXem = new bootstrap.Modal("#modalXemSP")
     const modalForm = new bootstrap.Modal("#modalSP")
 
-    function layTatCa() { return QT.get("products", []) }
+    function layTatCa() { return trangDL }
     function luuTatCa(ds) { QT.set("products", ds) }
 
     // Ô lọc danh mục: Tất cả / từng loại
+    $.getJSON("/api/danh-muc").done(function (ds) {
+        QT.set("categories", ds)
+        $("#spLocDM").html('<option value="">Tất cả danh mục</option>' + QT.optionLoai(""))
+    })
     $("#spLocDM").html('<option value="">Tất cả danh mục</option>' + QT.optionLoai(""))
 
     // ---------- 1. Danh sách + tìm kiếm + lọc (UCQLSP01) ----------
@@ -29,10 +41,15 @@ $(function () {
     }
 
     function ve() {
-        const ds = danhSachLoc()
-        const tongTrang = Math.max(1, Math.ceil(ds.length / moiTrang))
-        if (trang > tongTrang) trang = tongTrang
-        const batDau = (trang - 1) * moiTrang
+        goi("GET", "/quan-tri", { tuKhoa: $("#spTim").val().trim(), loaiId: $("#spLocDM").val(), trangThai: $("#spLocTT").val(), trang: trang, soLuong: moiTrang }).done(function (kq) {
+            const tongTrang = Math.max(1, Math.ceil(kq.tong / moiTrang))
+            if (trang > tongTrang) { trang = tongTrang; ve(); return }
+            trangDL = kq.ds
+            dung(kq.ds, kq.tong, tongTrang)
+        })
+    }
+    function dung(ds, tong, tongTrang) {
+        const batDau = 0
         if (ds.length === 0) {
             $("#spBang").html('<tr><td colspan="7" class="text-center text-secondary py-4">Không tìm thấy sản phẩm</td></tr>')
         } else {
@@ -55,7 +72,7 @@ $(function () {
             })
             $("#spBang").html(h)
         }
-        $("#spTong").text("Tổng " + ds.length + " sản phẩm")
+        $("#spTong").text("Tổng " + tong + " sản phẩm")
         $("#spTrang").html(QT.phanTrangHtml(tongTrang, trang))
     }
 
@@ -113,9 +130,18 @@ $(function () {
     function dongAnh(a) {
         a = a || { mau: "", url: "" }
         return `<tr><td><input class="form-control form-control-sm anh-mau" value="${QT.html(a.mau)}"></td>
-            <td><input class="form-control form-control-sm anh-url" value="${QT.html(a.url)}"></td>
+            <td><input class="form-control form-control-sm anh-url" value="${QT.html(a.url)}"><input type="file" accept="image/*" class="form-control form-control-sm mt-1 anh-file"></td>
             <td><button class="btn btn-sm btn-outline-secondary anh-xoa"><i class="fa-solid fa-xmark"></i></button></td></tr>`
     }
+    $("#spAnh").on("change", ".anh-file", function () {
+        const $o = $(this), f = this.files[0]
+        if (!f) return
+        const fd = new FormData()
+        fd.append("file", f)
+        $.ajax({ method: "POST", url: "/api/san-pham/anh", data: fd, processData: false, contentType: false, headers: token() })
+            .done(function (r) { $o.closest("tr").find(".anh-url").val(r.url) })
+            .fail(function (x) { QT.thongBao((x.responseJSON && x.responseJSON.message) || "Không tải được ảnh.", "loi"); $o.val("") })
+    })
     $("#spThemBT").on("click", function () { $("#spBienThe").append(dongBienThe()) })
     $("#spThemAnh").on("click", function () { $("#spAnh").append(dongAnh()) })
     $("#spBienThe").on("click", ".bt-xoa", function () { $(this).closest("tr").remove() })
@@ -193,24 +219,15 @@ $(function () {
         if (loi.length > 0) { $("#spLoi").html(loi.map(function (l) { return "&bull; " + QT.html(l) }).join("<br>")); return }
 
         // Lưu
-        const khoiTao = function (b, i) { if (!b.id) b.id = "BT" + Date.now() + i; return b }
-        bienThe.forEach(khoiTao)
         const du = { ten: ten, sku: sku, loaiId: $("#spLoai").val(), gia: gia, nhan: $("#spNhan").val(), khongKM: $("#spKhongKM").is(":checked"),
             moTa: $("#spMoTa").val().trim(), bienThe: bienThe, hinhAnh: hinhAnh }
-        if (idDangSua === "") {
-            const so = tatCa.reduce(function (m, s) { return Math.max(m, parseInt(s.maSP.replace(/\D/g, "")) || 0) }, 0) + 1
-            tatCa.push($.extend({ id: "SP" + Date.now(), maSP: "SP" + String(so).padStart(3, "0"), trangThai: "Ẩn", ngayXuatBan: "" }, du))   // sản phẩm mới luôn ở trạng thái ẩn
-            QT.thongBao("Thêm sản phẩm thành công (đang ở trạng thái ẩn, hãy xuất bản khi sẵn sàng).")
-        } else {
-            $.extend(tatCa.find(function (s) { return s.id === idDangSua }), du)
-            QT.thongBao("Cập nhật sản phẩm thành công")
-        }
-        luuTatCa(tatCa)
-        modalForm.hide()
-        ve()
+        const yc = idDangSua === "" ? goi("POST", "", du) : goi("PUT", "/" + idDangSua, du)
+        yc.done(function () {
+            QT.thongBao(idDangSua === "" ? "Thêm sản phẩm thành công (đang ở trạng thái ẩn, hãy xuất bản khi sẵn sàng)." : "Cập nhật sản phẩm thành công")
+            modalForm.hide()
+            ve()
+        })
     })
-
-    // ---------- 4. Ẩn / xuất bản (UCQLSP04) ----------
     function anHienSP(id) {
         const ds = layTatCa()
         const sp = ds.find(function (s) { return s.id === id })
@@ -221,11 +238,10 @@ $(function () {
             return
         }
         QT.xacNhan((dangAn ? "Xuất bản" : "Ẩn") + " sản phẩm <strong>" + QT.html(sp.ten) + "</strong>?" + (dangAn ? "" : "<br>Khách hàng sẽ không còn thấy sản phẩm này."), function () {
-            sp.trangThai = dangAn ? "Xuất bản" : "Ẩn"
-            if (dangAn && !sp.ngayXuatBan) sp.ngayXuatBan = new Date().toISOString().slice(0, 10)
-            luuTatCa(ds)
-            QT.thongBao(dangAn ? "Đã xuất bản sản phẩm" : "Đã ẩn sản phẩm")
-            ve()
+            goi("PUT", "/" + id + (dangAn ? "/xuat-ban" : "/an")).done(function () {
+                QT.thongBao(dangAn ? "Đã xuất bản sản phẩm" : "Đã ẩn sản phẩm")
+                ve()
+            })
         })
     }
 
@@ -242,18 +258,10 @@ $(function () {
             return
         }
         QT.xacNhan("Xóa sản phẩm <strong>" + QT.html(sp.ten) + "</strong> cùng biến thể và hình ảnh? Thao tác này không thể hoàn tác.", function () {
-            luuTatCa(ds.filter(function (s) { return s.id !== id }))
-            // ghi nhớ mã sản phẩm đã xóa để web khách hàng gỡ thẻ sản phẩm tĩnh trong HTML
-            const daXoa = QT.get("deletedProducts", [])
-            daXoa.push(id)
-            QT.set("deletedProducts", daXoa)
-            // gỡ khỏi giỏ hàng và danh sách yêu thích của khách (đều lưu trong localStorage)
-            QT.set("cart", QT.get("cart", []).filter(function (c) { return c.id !== id }))
-            Object.keys(localStorage).forEach(function (k) {
-                if (k.indexOf("wishlist_") === 0) QT.set(k, QT.get(k, []).filter(function (w) { return w.id !== id }))
+            goi("DELETE", "/" + id).done(function () {
+                QT.thongBao("Xóa sản phẩm thành công")
+                ve()
             })
-            QT.thongBao("Xóa sản phẩm thành công")
-            ve()
         }, "Xóa sản phẩm")
     }
 
