@@ -10,6 +10,8 @@ public interface ISanPhamRepository
     Task<int> SuaAsync(string id, SanPhamRequest r, string jsonBienThe, string jsonHinhAnh);
     Task<int> TrangThaiAsync(string id, bool xuatBan);
     Task<int> XoaAsync(string id);
+    Task<(int Tong, List<SanPhamKhach> Ds)> KhachDsAsync(string tuKhoa, string duongDan, decimal? giaTu, decimal? giaDen, string size, string mau, string sapXep, int trang, int soLuong);
+    Task<SanPham?> KhachChiTietAsync(string id);
 }
 
 public class SanPhamRepository : ISanPhamRepository
@@ -82,4 +84,46 @@ public class SanPhamRepository : ISanPhamRepository
         try { return (await _db.QueryAsync("sp_sanpham_xoa", x => x.GetInt32(0), new SqlParameter("@Ma", id))).Single(); }
         catch (SqlException e) when (e.Number == 547) { return 3; }   // đang được bảng khác tham chiếu
     }
+
+    public Task<(int, List<SanPhamKhach>)> KhachDsAsync(string tuKhoa, string duongDan, decimal? giaTu, decimal? giaDen, string size, string mau, string sapXep, int trang, int soLuong) =>
+        _db.ReadAsync("sp_sanpham_khach_ds", async r =>
+        {
+            await r.ReadAsync();
+            var tong = r.GetInt32(0);
+            await r.NextResultAsync();
+            var ds = new List<SanPhamKhach>();
+            while (await r.ReadAsync())
+                ds.Add(new SanPhamKhach
+                {
+                    Id = r.GetString(0), Ten = r.GetString(1), Gia = r.GetDecimal(2), Anh = r.GetString(3),
+                    Nhan = r.GetString(4), KhongKM = r.GetBoolean(5), ConHang = r.GetInt32(6) == 1
+                });
+            return (tong, ds);
+        }, new SqlParameter("@TuKhoa", tuKhoa), new SqlParameter("@DuongDan", duongDan),
+           new SqlParameter("@GiaTu", System.Data.SqlDbType.Decimal) { Value = (object?)giaTu ?? DBNull.Value, Precision = 18, Scale = 0 },
+           new SqlParameter("@GiaDen", System.Data.SqlDbType.Decimal) { Value = (object?)giaDen ?? DBNull.Value, Precision = 18, Scale = 0 },
+           new SqlParameter("@Size", size), new SqlParameter("@Mau", mau), new SqlParameter("@SapXep", sapXep),
+           new SqlParameter("@Trang", trang), new SqlParameter("@SoLuong", soLuong));
+
+    public Task<SanPham?> KhachChiTietAsync(string id) =>
+        _db.ReadAsync("sp_sanpham_khach_chi_tiet", async r =>
+        {
+            if (!await r.ReadAsync()) return null;
+            var sp = new SanPham
+            {
+                Id = r.GetString(0), MaSP = r.GetString(0), Ten = r.GetString(1), Sku = r.GetString(2), LoaiId = r.GetString(3),
+                Gia = r.GetDecimal(4), Nhan = r.GetString(5), KhongKM = r.GetBoolean(6), MoTa = r.GetString(7),
+                NgayXuatBan = r.GetString(8), ThuongHieu = r.GetString(9), TrangThai = "Xuất bản"
+            };
+            await r.NextResultAsync();
+            while (await r.ReadAsync())
+                sp.BienThe.Add(new BienThe
+                {
+                    Id = r.GetString(0), Mau = r.GetString(1), Size = r.GetString(2), Sku = r.GetString(3),
+                    MaVach = r.GetString(4), Gia = r.GetDecimal(5), TonKho = r.GetInt32(6)
+                });
+            await r.NextResultAsync();
+            while (await r.ReadAsync()) sp.HinhAnh.Add(new HinhAnhSanPham { Mau = r.GetString(0), Url = r.GetString(1) });
+            return sp;
+        }, new SqlParameter("@Ma", id));
 }

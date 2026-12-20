@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using DAL;
 using Model;
 
@@ -11,6 +12,8 @@ public interface ISanPhamBusiness
     Task<KetQua> SuaAsync(string id, SanPhamRequest r);
     Task<KetQua> TrangThaiAsync(string id, bool xuatBan);
     Task<KetQua> XoaAsync(string id);
+    Task<(int Tong, List<SanPhamKhach> Ds)> KhachDsAsync(string? tuKhoa, string? danhMuc, decimal? giaTu, decimal? giaDen, string? size, string? mau, string? sapXep, int trang, int soLuong);
+    Task<SanPham?> KhachChiTietAsync(string id);
 }
 
 public class SanPhamBusiness : ISanPhamBusiness
@@ -63,4 +66,18 @@ public class SanPhamBusiness : ISanPhamBusiness
         {
             0 => new(200), 1 => new(404, "Không tìm thấy sản phẩm"), _ => new(409, "Sản phẩm đã được dùng ở nơi khác, hãy chọn Ẩn thay vì xóa")
         };
+
+    private static readonly string[] CachSapXep = { "moi-nhat", "cu-nhat", "gia-tang", "gia-giam" };
+
+    public Task<(int, List<SanPhamKhach>)> KhachDsAsync(string? tuKhoa, string? danhMuc, decimal? giaTu, decimal? giaDen, string? size, string? mau, string? sapXep, int trang, int soLuong)
+    {
+        // bỏ ký tự đặc biệt của LIKE để từ khóa không bị hiểu thành mẫu tìm kiếm
+        var tk = Regex.Replace(tuKhoa ?? "", @"[%_\[\]]", " ").Trim();
+        if (tk.Length > 100) tk = tk[..100];
+        var cach = CachSapXep.Contains(sapXep ?? "") ? sapXep! : "moi-nhat";
+        return _repo.KhachDsAsync(tk, (danhMuc ?? "").Trim().Trim('/'), giaTu, giaDen, (size ?? "").Trim(), (mau ?? "").Trim(), cach,
+            Math.Max(1, trang), Math.Clamp(soLuong, 1, 48));
+    }
+
+    public Task<SanPham?> KhachChiTietAsync(string id) => _repo.KhachChiTietAsync(id);
 }

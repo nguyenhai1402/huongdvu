@@ -3881,6 +3881,1390 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Phan 3c - Seed",
+      "item": [
+        {
+          "name": "01 Dang nhap admin (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@duchai.vn\", \"matKhau\": \"Admin@123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/tai-khoan/dang-nhap",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tai-khoan",
+                "dang-nhap"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Cay danh muc co 39 muc (cong khai) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Du 39 danh muc\", () => pm.expect(pm.response.json().length === 39).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/danh-muc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "danh-muc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Co 50 san pham (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tong 50\", () => pm.expect(pm.response.json().tong === 50).to.be.true);",
+                  "pm.test(\"Du 50 dong\", () => pm.expect(pm.response.json().ds.length === 50).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?soLuong=100",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "soLuong",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Moi san pham co bien the va hinh anh (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co bien the va anh\", () => pm.expect(pm.response.json().ds.every(s => s.bienThe.length > 0 && s.hinhAnh.length > 0)).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?soLuong=100",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "soLuong",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Trang 5 co 10 san pham (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"10 dong\", () => pm.expect(pm.response.json().ds.length === 10).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?trang=5&soLuong=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "trang",
+                  "value": "5"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Trang 6 rong (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"0 dong nhung tong van 50\", () => pm.expect(pm.response.json().ds.length === 0 && pm.response.json().tong === 50).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?trang=6&soLuong=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "trang",
+                  "value": "6"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Tim 'polo' (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 30 san pham\", () => pm.expect(pm.response.json().tong === 30).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?tuKhoa=polo&soLuong=100",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "tuKhoa",
+                  "value": "polo"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Loc trang thai Het hang (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 2 san pham\", () => pm.expect(pm.response.json().tong === 2).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?trangThai=H%E1%BA%BFt%20h%C3%A0ng&soLuong=100",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "trangThai",
+                  "value": "H%E1%BA%BFt%20h%C3%A0ng"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Loc trang thai An (chua co san pham an) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tong 0\", () => pm.expect(pm.response.json().tong === 0).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?trangThai=%E1%BA%A8n",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "trangThai",
+                  "value": "%E1%BA%A8n"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 Loc theo loai DM003 (Ao polo) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Moi dong thuoc DM003\", () => pm.expect(pm.response.json().ds.every(s => s.loaiId === 'DM003')).to.be.true);",
+                  "pm.test(\"Co it nhat 1 san pham\", () => pm.expect(pm.response.json().tong > 0).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/quan-tri?loaiId=DM003&soLuong=100",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "quan-tri"
+              ],
+              "query": [
+                {
+                  "key": "loaiId",
+                  "value": "DM003"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Phan 4 - San pham cho khach",
+      "item": [
+        {
+          "name": "01 Dang nhap admin (de an/hien san pham o buoc 17-20) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@duchai.vn\", \"matKhau\": \"Admin@123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/tai-khoan/dang-nhap",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tai-khoan",
+                "dang-nhap"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Xem tat ca, khong can dang nhap (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tong 50\", () => pm.expect(pm.response.json().tong === 50).to.be.true);",
+                  "pm.test(\"12 dong\", () => pm.expect(pm.response.json().ds.length === 12).to.be.true);",
+                  "pm.test(\"Co anh va ten\", () => pm.expect(pm.response.json().ds.every(s => s.anh && s.ten)).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?soLuong=12",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "soLuong",
+                  "value": "12"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Thuong hieu John Henry (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 22 san pham\", () => pm.expect(pm.response.json().tong === 22).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?danhMuc=john-henry&soLuong=48",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "danhMuc",
+                  "value": "john-henry"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Thuong hieu Freelancer (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 28 san pham\", () => pm.expect(pm.response.json().tong === 28).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?danhMuc=freelancer&soLuong=80",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "danhMuc",
+                  "value": "freelancer"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "80"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Loai Ao polo (cap 3) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 16 san pham\", () => pm.expect(pm.response.json().tong === 16).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?danhMuc=john-henry/ao-nam/ao-polo&soLuong=48",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "danhMuc",
+                  "value": "john-henry/ao-nam/ao-polo"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Tim 'ao polo' (khong dau) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 30 san pham\", () => pm.expect(pm.response.json().tong === 30).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?tuKhoa=ao%20polo&soLuong=5&trang=1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "tuKhoa",
+                  "value": "ao%20polo"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "5"
+                },
+                {
+                  "key": "trang",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Tim 'ÁO POLO' (hoa, co dau) cho ket qua giong nhau (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 30 san pham\", () => pm.expect(pm.response.json().tong === 30).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?tuKhoa=%C3%81O%20POLO&soLuong=48",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "tuKhoa",
+                  "value": "%C3%81O%20POLO"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Tim tu khong ton tai (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tong 0\", () => pm.expect(pm.response.json().tong === 0).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?tuKhoa=zzzzxyz",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "tuKhoa",
+                  "value": "zzzzxyz"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Tim voi ky tu dac biet % khong gay loi (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tra ve duoc\", () => pm.expect(pm.response.json().tong >= 0).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?tuKhoa=%25%5B_",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "tuKhoa",
+                  "value": "%25%5B_"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 Loc gia 500.000 - 1.000.000 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 29 san pham\", () => pm.expect(pm.response.json().tong === 29).to.be.true);",
+                  "pm.test(\"Gia nam trong khoang\", () => pm.expect(pm.response.json().ds.every(s => s.gia >= 500000 && s.gia <= 1000000)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?giaTu=500000&giaDen=800000&soLuong=48",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "giaTu",
+                  "value": "500000"
+                },
+                {
+                  "key": "giaDen",
+                  "value": "800000"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11 Loc size FREESIZE (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 6 san pham\", () => pm.expect(pm.response.json().tong === 6).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?size=FREESIZE&soLuong=48",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "size",
+                  "value": "FREESIZE"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12 Sap xep gia tang dan (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Gia tang dan\", () => pm.expect(pm.response.json().ds.every((s, i, a) => i === 0 || a[i-1].gia <= s.gia)).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?sapXep=gia-tang&soLuong=48",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "sapXep",
+                  "value": "gia-tang"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13 Sap xep gia giam dan (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Gia giam dan\", () => pm.expect(pm.response.json().ds.every((s, i, a) => i === 0 || a[i-1].gia >= s.gia)).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?sapXep=gia-giam&soLuong=48",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "sapXep",
+                  "value": "gia-giam"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "14 Phan trang: trang 5, moi trang 12 -> con 2 san pham (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"2 dong\", () => pm.expect(pm.response.json().ds.length === 2).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?trang=5&soLuong=12",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "trang",
+                  "value": "5"
+                },
+                {
+                  "key": "soLuong",
+                  "value": "12"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15 Chi tiet SP001 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 4 bien the\", () => pm.expect(pm.response.json().bienThe.length === 4).to.be.true);",
+                  "pm.test(\"Thuong hieu John Henry\", () => pm.expect(pm.response.json().thuongHieu === 'John Henry').to.be.true);",
+                  "pm.test(\"Co anh\", () => pm.expect(pm.response.json().hinhAnh.length > 0).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham/SP001",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham",
+                "SP001"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16 Chi tiet ma khong ton tai (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 404\", () => pm.response.to.have.status(404));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham/SP999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham",
+                "SP999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17 Admin an SP002 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/SP002/an",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "SP002",
+                "an"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "18 SP002 khong con trong danh sach khach (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tong 49\", () => pm.expect(pm.response.json().tong === 49).to.be.true);",
+                  "pm.test(\"Khong co SP002\", () => pm.expect(pm.response.json().ds.every(s => s.id !== 'SP002')).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham?soLuong=48",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham"
+              ],
+              "query": [
+                {
+                  "key": "soLuong",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "19 Chi tiet SP002 khi dang an (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 404\", () => pm.response.to.have.status(404));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/khach/san-pham/SP002",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "khach",
+                "san-pham",
+                "SP002"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20 Admin xuat ban lai SP002 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/san-pham/SP002/xuat-ban",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "san-pham",
+                "SP002",
+                "xuat-ban"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [

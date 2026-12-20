@@ -45,6 +45,18 @@ public class SanPham
     public string MoTa { get; set; } = "";
     public string TrangThai { get; set; } = "";
     public string NgayXuatBan { get; set; } = "";
+    public string ThuongHieu { get; set; } = "";
     public List<BienThe> BienThe { get; set; } = new();
     public List<HinhAnhSanPham> HinhAnh { get; set; } = new();
+}
+
+public class SanPhamKhach
+{
+    public string Id { get; set; } = "";
+    public string Ten { get; set; } = "";
+    public decimal Gia { get; set; }
+    public string Anh { get; set; } = "";
+    public string Nhan { get; set; } = "";
+    public bool KhongKM { get; set; }
+    public bool ConHang { get; set; }
 }
