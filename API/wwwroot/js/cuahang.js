@@ -1,10 +1,13 @@
+function esc(s) { return $("<div>").text(s == null ? "" : s).html() }
 // ===== cuahang.js - Hệ thống cửa hàng: lọc theo thương hiệu, tỉnh/thành, quận/huyện (jQuery) =====
 // (UCTCCH01) Cần nạp stores.js trước file này
 
 // Lúc đầu các ô tỉnh/thành lấy từ tất cả cửa hàng đang hoạt động
-let tatCaCuaHang = layCuaHang("")
-doDanhSachTinh("#ch-tinh", tatCaCuaHang)
-doDanhSachQuan("#ch-quan", tatCaCuaHang, "")
+// Danh sách cửa hàng đang hoạt động lấy từ API (ghi đè hàm đọc localStorage trong stores.js)
+let tatCaCuaHang = []
+layCuaHang = function (thuongHieu) {
+    return tatCaCuaHang.filter(function (ch) { return !thuongHieu || ch.thuongHieu === thuongHieu })
+}
 
 // Mỗi trang 8 cửa hàng (cần nạp phantrang.js trước file này)
 const soCHMoiTrang = 8
@@ -32,9 +35,9 @@ function veCuaHang() {
     $.each(ds.slice(batDau, batDau + soCHMoiTrang), function (i, ch) {
         html += `
         <div class="ch-item">
-            <div class="ch-ten">${ch.ten} <span class="ch-tag ${ch.thuongHieu === "Freelancer" ? "fr" : "jh"}">${ch.thuongHieu}</span></div>
-            <p><i class="fa-solid fa-location-dot"></i> ${ch.diaChi}, ${ch.tinh}</p>
-            <p><i class="fa-solid fa-phone"></i> ${ch.sdt}</p>
+            <div class="ch-ten">${esc(ch.ten)} <span class="ch-tag ${ch.thuongHieu === "Freelancer" ? "fr" : "jh"}">${ch.thuongHieu}</span></div>
+            <p><i class="fa-solid fa-location-dot"></i> ${esc(ch.diaChi)}, ${esc(ch.tinh)}</p>
+            <p><i class="fa-solid fa-phone"></i> ${esc(ch.sdt)}</p>
         </div>`
     })
     $("#ch-ketqua").html(html + htmlPhanTrang(tongTrang, trangCH))
@@ -65,4 +68,9 @@ $("#ch-quan").on("change", function () {
     veCuaHang()
 })
 
-veCuaHang()
+$.getJSON("/api/khach/cua-hang").done(function (ds) {
+    tatCaCuaHang = ds
+    doDanhSachTinh("#ch-tinh", ds)
+    doDanhSachQuan("#ch-quan", ds, "")
+    veCuaHang()
+})

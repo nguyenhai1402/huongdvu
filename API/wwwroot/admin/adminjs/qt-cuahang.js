@@ -10,7 +10,18 @@ $(function () {
     const modalCH = new bootstrap.Modal("#modalCH")
     const modalXem = new bootstrap.Modal("#modalCHXem")
 
-    function layCH() { return QT.get("stores", []) }
+    const goi = function (method, url, data) {
+        return $.ajax({
+            method: method, url: "/api/cua-hang" + url, contentType: "application/json",
+            headers: { Authorization: "Bearer " + sessionStorage.getItem("adminToken") },
+            data: data && JSON.stringify(data)
+        }).fail(function (x) { QT.thongBao((x.responseJSON && x.responseJSON.message) || "Có lỗi xảy ra.", "loi") })
+    }
+    let cacheCH = []
+    function layCH() { return cacheCH }
+    function tai() {
+        return goi("GET", "/quan-tri").done(function (ds) { cacheCH = ds; napLoc(); ve() })
+    }
 
     // Ô lọc tỉnh/thành và quận/huyện (lấy từ chính danh sách cửa hàng, gồm cả cửa hàng đã ngừng)
     function napLoc() {
@@ -75,27 +86,20 @@ $(function () {
     // Chi tiết kèm tồn kho tại cửa hàng (dùng layTonKho trong stores.js, cùng số liệu khách thấy khi kiểm tra tồn kho)
     function xem(id) {
         const c = layCH().find(function (x) { return x.id === id })
-        let dong = "", coHang = 0, tong = 0
-        QT.get("products", []).filter(function (s) { return s.trangThai === "Xuất bản" && QT.tenDayDu(s.loaiId).indexOf(c.thuongHieu) === 0 }).forEach(function (s) {
-            let tongSP = 0, chiTiet = []
-            s.bienThe.forEach(function (b) {
-                const sl = layTonKho(c.id, s.id, b.mau, b.size)
-                tongSP += sl; chiTiet.push(b.size + ": " + sl)
+        goi("GET", "/" + id + "/ton-kho").done(function (kq) {
+            let dong = ""
+            $.each(kq.ds, function (i, s) {
+                dong += `<tr><td>${QT.html(s.ten)}</td><td class="small">${QT.html(s.theoSize)}</td><td class="text-end">${s.tong}</td></tr>`
             })
-            tong += tongSP
-            if (tongSP > 0) coHang++
-            dong += `<tr><td>${QT.html(s.ten)}</td><td class="small">${QT.html(chiTiet.join(", "))}</td><td class="text-end">${tongSP}</td></tr>`
+            $("#chXemTieuDe").text(c.ten)
+            $("#chChiTiet").html(`<p class="mb-1"><span class="tt ${c.hoatDong ? "tt-1" : "tt-4"}">${c.hoatDong ? "Hoạt động" : "Ngừng hoạt động"}</span> <span class="small text-secondary">${QT.html(c.thuongHieu)}</span></p>
+                <p class="mb-1"><i class="fa-solid fa-location-dot"></i> ${QT.html(c.diaChi)}, ${QT.html(c.quan)}, ${QT.html(c.tinh)}</p>
+                <p class="mb-3"><i class="fa-solid fa-phone"></i> ${QT.html(c.sdt)}</p>
+                <h6 style="color:var(--qt-dam)">Tồn kho tại cửa hàng: ${kq.coHang} sản phẩm còn hàng, tổng ${kq.tong} chiếc</h6>
+                <div class="table-responsive" style="max-height:300px"><table class="table table-sm mb-0"><thead><tr><th>Sản phẩm</th><th>Theo size</th><th class="text-end">Tổng</th></tr></thead><tbody>${dong}</tbody></table></div>`)
+            modalXem.show()
         })
-        $("#chXemTieuDe").text(c.ten)
-        $("#chChiTiet").html(`<p class="mb-1"><span class="tt ${c.hoatDong ? "tt-1" : "tt-4"}">${c.hoatDong ? "Hoạt động" : "Ngừng hoạt động"}</span> &nbsp; ${QT.html(c.thuongHieu)} - Mã ${QT.html(c.id)}</p>
-            <p class="mb-1"><i class="fa-solid fa-location-dot"></i> ${QT.html(c.diaChi)}, ${QT.html(c.quan)}, ${QT.html(c.tinh)}</p>
-            <p class="mb-3"><i class="fa-solid fa-phone"></i> ${QT.html(c.sdt)}</p>
-            <h6 style="color:var(--qt-dam)">Tồn kho tại cửa hàng: ${coHang} sản phẩm còn hàng, tổng ${tong} chiếc</h6>
-            <div class="table-responsive" style="max-height:300px"><table class="table table-sm mb-0"><thead><tr><th>Sản phẩm</th><th>Theo size</th><th class="text-end">Tổng</th></tr></thead><tbody>${dong || '<tr><td colspan="3" class="text-secondary">Chưa có dữ liệu tồn kho</td></tr>'}</tbody></table></div>`)
-        modalXem.show()
     }
-
-    // ---------- 2. Thêm / sửa (UCQLCH02, UCQLCH03) ----------
     function moForm(id) {
         idDangSua = id || ""
         $("#chLoi").text("")
@@ -129,35 +133,22 @@ $(function () {
         else if (ds.some(function (c) { return c.id !== idDangSua && (c.ten.toLowerCase() === ten.toLowerCase() || (c.diaChi.toLowerCase() === diaChi.toLowerCase() && c.tinh.toLowerCase() === tinh.toLowerCase())) })) loi = "Cửa hàng đã tồn tại (trùng tên hoặc trùng địa chỉ)."          // 5a
         if (loi) { $("#chLoi").text(loi); return }
 
-        if (idDangSua === "") {
-            const so = ds.reduce(function (m, c) { return Math.max(m, parseInt(c.id.replace(/\D/g, "")) || 0) }, 0) + 1
-            ds.push({ id: "CH" + String(so).padStart(2, "0"), ten: ten, thuongHieu: hieu, tinh: tinh, quan: quan, diaChi: diaChi, sdt: sdt, hoatDong: $("#chHoatDong").is(":checked"), coTonKho: false })
-            QT.thongBao("Thêm cửa hàng thành công")
-        } else {
-            $.extend(ds.find(function (c) { return c.id === idDangSua }), { ten: ten, thuongHieu: hieu, tinh: tinh, quan: quan, diaChi: diaChi, sdt: sdt, hoatDong: $("#chHoatDong").is(":checked") })
-            QT.thongBao("Cập nhật cửa hàng thành công")
-        }
-        QT.set("stores", ds)
-        modalCH.hide()
-        napLoc(); ve()
+        const du = { ten: ten, thuongHieu: hieu, tinh: tinh, quan: quan, diaChi: diaChi, sdt: sdt, hoatDong: $("#chHoatDong").is(":checked") }
+        const yc = idDangSua === "" ? goi("POST", "", du) : goi("PUT", "/" + idDangSua, du)
+        yc.done(function () {
+            QT.thongBao(idDangSua === "" ? "Thêm cửa hàng thành công" : "Cập nhật cửa hàng thành công")
+            modalCH.hide()
+            tai()
+        })
     })
-
-    // ---------- 3. Xóa (UCQLCH04) ----------
     function xoa(id) {
-        const ds = layCH()
-        const c = ds.find(function (x) { return x.id === id })
-        // 4a: cửa hàng còn dữ liệu tồn kho thì không xóa (cửa hàng do quản trị thêm mới và chưa có tồn kho thì được xóa)
-        if (c.coTonKho !== false) {
-            QT.thongBao("Cửa hàng còn dữ liệu tồn kho nên không thể xóa. Hãy chuyển sang \"Ngừng hoạt động\".", "loi")
-            return
-        }
+        const c = layCH().find(function (x) { return x.id === id })
         QT.xacNhan("Xóa cửa hàng <strong>" + QT.html(c.ten) + "</strong>?", function () {
-            QT.set("stores", ds.filter(function (x) { return x.id !== id }))
-            QT.thongBao("Xóa cửa hàng thành công")
-            napLoc(); ve()
+            goi("DELETE", "/" + id).done(function () {
+                QT.thongBao("Xóa cửa hàng thành công")
+                tai()
+            })
         }, "Xóa cửa hàng")
     }
-
-    napLoc()
-    ve()
+    tai()
 })

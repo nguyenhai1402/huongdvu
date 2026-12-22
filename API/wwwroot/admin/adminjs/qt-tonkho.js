@@ -7,9 +7,22 @@ $(function () {
     const NGUONG_SAP_HET = 5          // tồn từ 1 đến 5 là "Sắp hết"
     let trang = 1
     let dangChon = null               // {idSP, idBT} của dòng đang điều chỉnh / xem lịch sử
+    const goi = function (method, url, data) {
+        return $.ajax({
+            method: method, url: "/api/ton-kho" + url, contentType: "application/json",
+            headers: { Authorization: "Bearer " + sessionStorage.getItem("adminToken") },
+            data: method === "GET" ? data : data && JSON.stringify(data)
+        }).fail(function (x) { QT.thongBao((x.responseJSON && x.responseJSON.message) || "Có lỗi xảy ra.", "loi") })
+    }
+    let dsTrang = []          // các dòng của trang đang xem
+    let lichSuHT = []         // lịch sử của biến thể đang xem
     const modalDC = new bootstrap.Modal("#modalDC")
     const modalLS = new bootstrap.Modal("#modalLS")
 
+    $.getJSON("/api/danh-muc").done(function (ds) {
+        QT.set("categories", ds)
+        $("#tkLocDM").html('<option value="">Tất cả danh mục</option>' + QT.optionLoai(""))
+    })
     $("#tkLocDM").html('<option value="">Tất cả danh mục</option>' + QT.optionLoai(""))
 
     function tinhTrang(ton) {
@@ -21,26 +34,16 @@ $(function () {
     }
 
     // ---------- 1. Danh sách biến thể (UCQLTK01) ----------
-    function danhSachLoc() {
-        const tuKhoa = $("#tkTim").val().trim().toLowerCase()
-        const dm = $("#tkLocDM").val()
-        const tt = $("#tkLocTT").val()
-        const kq = []
-        QT.get("products", []).forEach(function (sp) {
-            sp.bienThe.forEach(function (bt) {
-                if (tuKhoa && sp.ten.toLowerCase().indexOf(tuKhoa) === -1 && bt.sku.toLowerCase().indexOf(tuKhoa) === -1 && sp.sku.toLowerCase().indexOf(tuKhoa) === -1) return
-                if (dm && sp.loaiId !== dm) return
-                if (tt && tinhTrang(bt.tonKho) !== tt) return
-                kq.push({ sp: sp, bt: bt })
-            })
-        })
-        return kq
-    }
     function ve() {
-        const ds = danhSachLoc()
-        const tongTrang = Math.max(1, Math.ceil(ds.length / moiTrang))
-        if (trang > tongTrang) trang = tongTrang
-        const batDau = (trang - 1) * moiTrang
+        goi("GET", "", { tuKhoa: $("#tkTim").val().trim(), loaiId: $("#tkLocDM").val(), trangThai: $("#tkLocTT").val(), trang: trang, soLuong: moiTrang }).done(function (kq) {
+            const tongTrang = Math.max(1, Math.ceil(kq.tong / moiTrang))
+            if (trang > tongTrang) { trang = tongTrang; ve(); return }
+            dsTrang = kq.ds
+            dung(kq.ds, kq.tong, tongTrang)
+        })
+    }
+    function dung(ds, tong, tongTrang) {
+        const batDau = 0
         if (ds.length === 0) {
             $("#tkBang").html('<tr><td colspan="7" class="text-center text-secondary py-4">Không có dữ liệu tồn kho</td></tr>')       // 4a
         } else {
@@ -56,7 +59,7 @@ $(function () {
             })
             $("#tkBang").html(h)
         }
-        $("#tkTong").text("Tổng " + ds.length + " biến thể")
+        $("#tkTong").text("Tổng " + tong + " biến thể")
         $("#tkTrang").html(QT.phanTrangHtml(tongTrang, trang))
     }
     $("#tkTim").on("input", function () { trang = 1; ve() })
@@ -68,9 +71,8 @@ $(function () {
     })
 
     function layBT() {
-        const ds = QT.get("products", [])
-        const sp = ds.find(function (s) { return s.id === dangChon.idSP })
-        return { ds: ds, sp: sp, bt: sp.bienThe.find(function (b) { return b.id === dangChon.idBT }) }
+        const dong = dsTrang.find(function (r) { return r.bt.id === dangChon.idBT })
+        return { sp: dong.sp, bt: dong.bt }
     }
     $("#tkBang").on("click", "[data-act]", function () {
         dangChon = { idSP: $(this).attr("data-sp"), idBT: $(this).attr("data-bt") }
@@ -100,22 +102,15 @@ $(function () {
         else if (x.bt.tonKho + n < 0) loi = "Số lượng tồn sau điều chỉnh không được âm."          // 5a
         if (loi) { $("#dcLoi").text(loi); $("#dcSL").addClass("is-invalid"); return }
 
-        const truoc = x.bt.tonKho
-        x.bt.tonKho = truoc + n
-        QT.set("products", x.ds)
-        const log = QT.get("inventoryLog", [])
-        log.push({ id: "LS" + Date.now(), idSP: x.sp.id, idBT: x.bt.id, tenSP: x.sp.ten, sku: x.bt.sku, tonTruoc: truoc, soLuongDoi: n, tonSau: x.bt.tonKho,
-            lyDo: $("#dcLyDo").val(), nguoi: QT.nguoi().hoTen, thoiGian: new Date().toISOString() })
-        QT.set("inventoryLog", log)
-        modalDC.hide()
-        QT.thongBao("Điều chỉnh tồn kho thành công")
-        ve()
+        goi("POST", "/dieu-chinh", { maBienThe: x.bt.id, soLuong: n, lyDo: $("#dcLyDo").val() }).done(function () {
+            modalDC.hide()
+            QT.thongBao("Điều chỉnh tồn kho thành công")
+            ve()
+        })
     })
-
-    // ---------- 3. Lịch sử điều chỉnh (UCQLTK03) ----------
     function veLichSu() {
         const x = layBT()
-        let ds = QT.get("inventoryLog", []).filter(function (l) { return l.idBT === x.bt.id })
+        let ds = lichSuHT.slice()
         if (ds.length === 0) { $("#lsBang").html('<p class="text-secondary">Chưa có lịch sử điều chỉnh.</p>'); return }       // 2a
         const tu = $("#lsTu").val(), den = $("#lsDen").val(), nguoi = $("#lsNguoi").val()
         ds = ds.filter(function (l) {
@@ -130,11 +125,14 @@ $(function () {
         $("#lsBang").html(h + "</tbody></table>")
     }
     function moLichSu() {
+        goi("GET", "/" + dangChon.idBT + "/lich-su").done(function (ds) { lichSuHT = ds; moLichSu2() })
+    }
+    function moLichSu2() {
         const x = layBT()
         $("#lsThongTin").text(x.sp.ten + " - " + x.bt.mau + " / " + x.bt.size + " (" + x.bt.sku + ")")
         $("#lsTu, #lsDen").val("")
         const nguoi = []
-        QT.get("inventoryLog", []).filter(function (l) { return l.idBT === x.bt.id }).forEach(function (l) { if (nguoi.indexOf(l.nguoi) === -1) nguoi.push(l.nguoi) })
+        lichSuHT.slice().forEach(function (l) { if (nguoi.indexOf(l.nguoi) === -1) nguoi.push(l.nguoi) })
         $("#lsNguoi").html('<option value="">Tất cả</option>' + nguoi.map(function (n) { return "<option>" + QT.html(n) + "</option>" }).join(""))
         veLichSu()
         modalLS.show()
