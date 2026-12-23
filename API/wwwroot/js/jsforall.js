@@ -86,7 +86,11 @@ $("#buttonlogin").on("click", function () {
         localStorage.setItem("accounts", JSON.stringify(accounts));
         localStorage.setItem("loggedInUser", JSON.stringify(user));
         localStorage.setItem("token", kq.token);
-        location.reload();
+        // Gộp giỏ hàng của khách chưa đăng nhập vào giỏ đã lưu trên server rồi mới tải lại trang
+        const gioKhach = (JSON.parse(localStorage.getItem("cart")) || []).map(function (c) { return { anh: c.id, mau: c.mau, size: c.size, soLuong: c.soLuong }; });
+        if (gioKhach.length === 0) { localStorage.removeItem("cart"); location.reload(); return; }
+        $.ajax({ method: "POST", url: "/api/gio-hang/gop", contentType: "application/json", data: JSON.stringify({ items: gioKhach }),
+            headers: { Authorization: "Bearer " + kq.token } }).always(function () { location.reload(); });
     }).fail(function (x) {
         alert((x.responseJSON && x.responseJSON.message) || "Không đăng nhập được.");
     });
@@ -107,6 +111,7 @@ $(function () {
 $("#logoutOption").on("click", "#btnLogout", function () {
     localStorage.removeItem("loggedInUser");
     localStorage.removeItem("token");
+    localStorage.removeItem("cart");       // giỏ thuộc về tài khoản, không để người sau thấy
     $(".user-info").hide();
     $(".login").show();
     alert("Đăng xuất thành công")

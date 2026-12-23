@@ -101,7 +101,7 @@ function laySanPham() {
         gia: JH.toNum($(".price").first().text()),
         soLuong: quantity,
         anh: anh,
-        link: location.pathname.split("/").pop()
+        link: location.pathname.split("/").pop() + location.search
     }
 }
 

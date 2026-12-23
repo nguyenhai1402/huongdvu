@@ -6688,6 +6688,1091 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Phan 6 - Gio hang va yeu thich",
+      "item": [
+        {
+          "name": "01 Dang nhap khach (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"hai@gmail.com\",\n  \"matKhau\": \"654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/tai-khoan/dang-nhap",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tai-khoan",
+                "dang-nhap"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Dang nhap admin (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@duchai.vn\",\n  \"matKhau\": \"Admin@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/tai-khoan/dang-nhap",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tai-khoan",
+                "dang-nhap"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Xem gio khi chua dang nhap (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 401\", () => pm.response.to.have.status(401));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Admin xem gio hang (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 403\", () => pm.response.to.have.status(403));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Khach xem gio (dang rong) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Gio la mang\", () => pm.expect(pm.response.json().items.length >= 0).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Luu gio: SP001 BROWN/S x2 va SP002 MẶC ĐỊNH/S x1 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Co 2 dong\", () => pm.expect(pm.response.json().items.length === 2).to.be.true);",
+                  "pm.test(\"Gia server SP001 = 900000\", () => pm.expect(pm.response.json().items.find(i => i.maSP === 'SP001').gia === 900000).to.be.true);",
+                  "pm.test(\"Gia server SP002 = 734100\", () => pm.expect(pm.response.json().items.find(i => i.maSP === 'SP002').gia === 734100).to.be.true);",
+                  "pm.test(\"So luong 2 va 1\", () => pm.expect(pm.response.json().items.find(i => i.maSP === 'SP001').soLuong === 2 && pm.response.json().items.find(i => i.maSP === 'SP002').soLuong === 1).to.be.true);",
+                  "pm.test(\"Khong dieu chinh\", () => pm.expect(pm.response.json().dieuChinh === false).to.be.true);",
+                  "pm.test(\"Link dung\", () => pm.expect(pm.response.json().items.find(i => i.maSP === 'SP001').link === 'chitietsanpham.html?id=SP001').to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"anh\": \"img/img_aonam/left-1.jpg\",\n      \"mau\": \"BROWN\",\n      \"size\": \"S\",\n      \"soLuong\": 2\n    },\n    {\n      \"anh\": \"img/img_aonam/sp2.2.webp\",\n      \"mau\": \"MẶC ĐỊNH\",\n      \"size\": \"S\",\n      \"soLuong\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Xem lai gio (da luu tren server) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Van 2 dong\", () => pm.expect(pm.response.json().items.length === 2).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 So luong vuot ton kho (99 > 8) bi giam xuong 8 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"So luong = 8\", () => pm.expect(pm.response.json().items[0].soLuong === 8).to.be.true);",
+                  "pm.test(\"Co dieu chinh\", () => pm.expect(pm.response.json().dieuChinh === true).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"anh\": \"img/img_aonam/left-1.jpg\",\n      \"mau\": \"BROWN\",\n      \"size\": \"S\",\n      \"soLuong\": 99\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 San pham khong ton tai bi bo qua (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Gio rong\", () => pm.expect(pm.response.json().items.length === 0).to.be.true);",
+                  "pm.test(\"Co dieu chinh\", () => pm.expect(pm.response.json().dieuChinh === true).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"anh\": \"img/khong-co.jpg\",\n      \"mau\": \"X\",\n      \"size\": \"S\",\n      \"soLuong\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 So luong bang 0 (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 400\", () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"anh\": \"img/img_aonam/left-1.jpg\",\n      \"mau\": \"BROWN\",\n      \"size\": \"S\",\n      \"soLuong\": 0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11 Thieu mau (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 400\", () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"anh\": \"img/img_aonam/left-1.jpg\",\n      \"mau\": \"\",\n      \"size\": \"S\",\n      \"soLuong\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12 Gop gio: them 1 cai (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"1 dong, so luong 1\", () => pm.expect(pm.response.json().items.length === 1 && pm.response.json().items[0].soLuong === 1).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"anh\": \"img/img_aonam/left-1.jpg\",\n      \"mau\": \"BROWN\",\n      \"size\": \"S\",\n      \"soLuong\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang/gop",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang",
+                "gop"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13 Gop gio lan nua: cong don thanh 3 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"So luong 3\", () => pm.expect(pm.response.json().items[0].soLuong === 3).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"anh\": \"img/img_aonam/left-1.jpg\",\n      \"mau\": \"BROWN\",\n      \"size\": \"S\",\n      \"soLuong\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang/gop",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang",
+                "gop"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "14 Don gio (xoa het) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Gio rong\", () => pm.expect(pm.response.json().items.length === 0).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/gio-hang",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "gio-hang"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15 Xem yeu thich (rong) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"La mang\", () => pm.expect(pm.response.json().length >= 0).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/yeu-thich",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "yeu-thich"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16 Them yeu thich SP001 (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anh\": \"img/img_aonam/left-1.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/yeu-thich",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "yeu-thich"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17 Them lai (khong bi trung) (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anh\": \"img/img_aonam/left-1.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/yeu-thich",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "yeu-thich"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "18 Xem yeu thich: dung 1 san pham (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"1 san pham\", () => pm.expect(pm.response.json().length === 1).to.be.true);",
+                  "pm.test(\"Dung ma, link\", () => pm.expect(pm.response.json()[0].maSP === 'SP001' && pm.response.json()[0].link === 'chitietsanpham.html?id=SP001').to.be.true);",
+                  "pm.test(\"id la anh dau\", () => pm.expect(pm.response.json()[0].id === 'img/img_aonam/left-1.jpg').to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/yeu-thich",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "yeu-thich"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "19 Them san pham khong ton tai (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 404\", () => pm.response.to.have.status(404));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anh\": \"img/khong-co.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/yeu-thich",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "yeu-thich"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20 Bo yeu thich (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/yeu-thich?anh=img/img_aonam/left-1.jpg",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "yeu-thich"
+              ],
+              "query": [
+                {
+                  "key": "anh",
+                  "value": "img/img_aonam/left-1.jpg"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "21 Xem lai: da bo (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Rong\", () => pm.expect(pm.response.json().length === 0).to.be.true);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0xid}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/yeu-thich",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "yeu-thich"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "22 Chua dang nhap them yeu thich (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 401\", () => pm.response.to.have.status(401));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anh\": \"img/img_aonam/left-1.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/yeu-thich",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "yeu-thich"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "23 Admin them yeu thich (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Ma tra ve 403\", () => pm.response.to.have.status(403));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_secret_0wyj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anh\": \"img/img_aonam/left-1.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/yeu-thich",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "yeu-thich"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [

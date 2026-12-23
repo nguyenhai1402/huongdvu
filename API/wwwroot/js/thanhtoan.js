@@ -217,7 +217,12 @@ $("#submit-btn").on("click", function (e) {
     localStorage.setItem("orders", JSON.stringify(orders));
 
     // Đặt từ giỏ hàng thì xóa giỏ; xóa dữ liệu tạm; nhớ mã đơn để trang hóa đơn hiển thị
-    if (tuGioHang) localStorage.removeItem("cart")
+    if (tuGioHang) {
+        localStorage.removeItem("cart")
+        // Tạm thời (phần 8 sẽ thay): làm rỗng giỏ trên server để lần sau tải lại không hiện lại các món đã đặt
+        $.ajax({ method: "PUT", url: "/api/gio-hang", async: false, contentType: "application/json", data: JSON.stringify({ items: [] }),
+            headers: { Authorization: "Bearer " + localStorage.getItem("token") } })
+    }
     sessionStorage.removeItem("checkoutItems")
     sessionStorage.removeItem("checkoutFrom")
     sessionStorage.setItem("lastOrderId", maDon)

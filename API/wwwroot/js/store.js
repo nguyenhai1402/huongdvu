@@ -35,10 +35,47 @@ const JH = {
         item.key = item.id + "|" + item.mau + "|" + item.size;
         const found = cart.find(function (c) { return c.key === item.key; });
         if (found) found.soLuong += item.soLuong; else cart.push(item);
-        this.set("cart", cart); this.refresh();
+        this.set("cart", cart); this.refresh(); this.luuGio();
     },
 
     // ---- Yêu thích: lưu theo email người dùng ----
+    // ---- Đồng bộ với server (chỉ khi đã đăng nhập; khách chưa đăng nhập giữ giỏ trên trình duyệt) ----
+    goi(method, url, data) {
+        return $.ajax({ method: method, url: "/api" + url, contentType: "application/json",
+            data: data === undefined ? undefined : JSON.stringify(data), headers: { Authorization: "Bearer " + localStorage.getItem("token") } });
+    },
+    apDungGio(kq) {
+        this.set("cart", kq.items);
+        if (kq.dieuChinh) this.toast("Giỏ hàng đã được cập nhật theo tồn kho hiện có");
+        this.refresh();
+    },
+    taiGio(xong) {
+        const ketThuc = function () { if (xong) xong(); };
+        if (!this.user()) { ketThuc(); return; }
+        this.goi("GET", "/gio-hang").then(
+            function (kq) { try { JH.apDungGio(kq); } catch (e) { console.error("Lỗi áp dụng giỏ hàng", e); } ketThuc(); },
+            function (x) { console.error("Tải giỏ hàng lỗi", x.status, x.responseText); ketThuc(); });
+    },
+    luuGio(xong) {
+        const ketThuc = function () { if (xong) xong(); };
+        if (!this.user()) { ketThuc(); return; }
+        const items = this.cart().map(function (c) { return { anh: c.id, mau: c.mau, size: c.size, soLuong: c.soLuong }; });
+        this.goi("PUT", "/gio-hang", { items: items }).then(
+            function (kq) { try { JH.apDungGio(kq); } catch (e) { console.error("Lỗi áp dụng giỏ hàng", e); } ketThuc(); },
+            function (x) {
+                console.error("Lưu giỏ hàng lỗi", x.status, x.responseText);
+                JH.toast("Không lưu được giỏ hàng lên máy chủ (mã lỗi " + x.status + ")");
+                ketThuc();
+            });
+    },
+    setCart(cart, xong) { this.set("cart", cart); this.refresh(); this.luuGio(xong); },
+    taiYeuThich(xong) {
+        const ketThuc = function () { if (xong) xong(); };
+        if (!this.user()) { ketThuc(); return; }
+        this.goi("GET", "/yeu-thich").then(
+            function (ds) { try { JH.set(JH.wishKey(), ds); JH.refresh(); } catch (e) { console.error("Lỗi áp dụng yêu thích", e); } ketThuc(); },
+            function (x) { console.error("Tải yêu thích lỗi", x.status, x.responseText); ketThuc(); });
+    },
     wishKey() { const u = this.user(); return u ? "wishlist_" + u.email : null; },
     wishlist() { const k = this.wishKey(); return k ? this.get(k, []) : []; },
     toggleWish(p) {                       // p = {id,ten,gia,anh,link}; trả về true nếu vừa thêm
@@ -47,6 +84,12 @@ const JH = {
         const has = list.some(function (x) { return x.id === p.id; });
         list = has ? list.filter(function (x) { return x.id !== p.id; }) : list.concat(p);
         this.set(this.wishKey(), list); this.refresh();
+        const yc = has ? this.goi("DELETE", "/yeu-thich?anh=" + encodeURIComponent(p.id)) : this.goi("POST", "/yeu-thich", { anh: p.id });
+        yc.fail(function (x) {
+            console.error("Lưu yêu thích lỗi", x.status, x.responseText);
+            JH.toast(x.status === 404 ? "Sản phẩm này không có trong cửa hàng" : "Không lưu được yêu thích lên máy chủ (mã lỗi " + x.status + ")");
+            JH.taiYeuThich();        // đồng bộ lại với server để không hiện sai
+        });
         this.toast(has ? "Đã bỏ khỏi yêu thích" : "Đã thêm vào yêu thích ♥");
         return !has;
     },
@@ -201,6 +244,8 @@ $(function () {
     // 2. Menu người dùng (hiện khi rê chuột vào tên): thêm link tài khoản + đơn hàng + nút đăng xuất
     $("#logoutOption").html('<a href="taikhoan.html">Tài khoản của tôi</a><a href="donhang.html">Đơn hàng của tôi</a><span id="btnLogout">Đăng xuất</span>');
 
+    // Đồng bộ giỏ hàng và yêu thích từ server khi đã đăng nhập
+    if (JH.user()) { JH.taiGio(); JH.taiYeuThich(); }
     // 3. Gắn trái tim cho mọi thẻ sản phẩm
     JH.bindCards();
 

@@ -1,6 +1,7 @@
 // ===== giohang.js - Trang giỏ hàng (viết bằng jQuery) =====
 // Xem giỏ, sửa số lượng, xóa sản phẩm, chuyển sang đặt hàng
 
+const esc = function (s) { return $("<div>").text(s == null ? "" : s).html().replace(/"/g, "&quot;") }
 function renderCart() {
     const cart = JH.cart()
     if (cart.length === 0) {
@@ -16,8 +17,8 @@ function renderCart() {
         <div class="cart-item">
             <a href="${c.link}"><img src="${c.anh}" alt=""></a>
             <div class="cart-info">
-                <a href="${c.link}">${c.ten}</a>
-                <p>Màu: ${c.mau} &nbsp;|&nbsp; Size: ${c.size}</p>
+                <a href="${esc(c.link)}">${esc(c.ten)}</a>
+                <p>Màu: ${esc(c.mau)} &nbsp;|&nbsp; Size: ${esc(c.size)}</p>
                 <p class="unit">${JH.money(c.gia)}</p>
             </div>
             <div class="qty">
@@ -61,7 +62,7 @@ $("#cartBox").on("click", "[data-act]", function () {
         if (!confirm("Xóa sản phẩm này khỏi giỏ hàng?")) return
         cart.splice(i, 1)
     }
-    JH.set("cart", cart)
+    JH.setCart(cart, renderCart)          // lưu lên server rồi vẽ lại theo dữ liệu server trả về
     renderCart()
 })
 
@@ -73,4 +74,5 @@ $("#cartBox").on("click", "#btnDatHang", function () {
     window.location.href = "thanhtoan.html"
 })
 
-renderCart()
+renderCart()                           // vẽ ngay từ dữ liệu trên máy
+if (JH.taiGio) JH.taiGio(renderCart)    // rồi đồng bộ với server và vẽ lại
